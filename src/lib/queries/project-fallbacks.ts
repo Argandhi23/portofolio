@@ -98,6 +98,12 @@ export const DEFAULT_BRANDS: Brand[] = [
   { id: 'b7', name: 'React', logo_url: null, website_url: 'https://react.dev', display_order: 7, is_active: true, created_at: '' },
   { id: 'b8', name: 'Astro', logo_url: null, website_url: 'https://astro.build', display_order: 8, is_active: true, created_at: '' },
   { id: 'b9', name: 'Vercel', logo_url: null, website_url: 'https://vercel.com', display_order: 9, is_active: true, created_at: '' },
+  { id: 'b10', name: 'NestJS', logo_url: null, website_url: 'https://nestjs.com', display_order: 10, is_active: true, created_at: '' },
+  { id: 'b11', name: 'Vite', logo_url: null, website_url: 'https://vite.dev', display_order: 11, is_active: true, created_at: '' },
+  { id: 'b12', name: 'Prisma', logo_url: null, website_url: 'https://www.prisma.io', display_order: 12, is_active: true, created_at: '' },
+  { id: 'b13', name: 'PostgreSQL', logo_url: null, website_url: 'https://www.postgresql.org', display_order: 13, is_active: true, created_at: '' },
+  { id: 'b14', name: 'GSAP', logo_url: null, website_url: 'https://gsap.com', display_order: 14, is_active: true, created_at: '' },
+  { id: 'b15', name: 'Three.js', logo_url: null, website_url: 'https://threejs.org', display_order: 15, is_active: true, created_at: '' },
 ];
 
 const GALLERY_CAPTION_PRESETS: Record<
@@ -177,6 +183,14 @@ const GALLERY_CAPTION_PRESETS: Record<
     { en: 'Raw Material & Moving Average Stock', id: 'Inventori Bahan Baku & Moving Average' },
     { en: 'Shopee & Offline Sales Orders', id: 'Transaksi Penjualan Shopee & Kasir' },
     { en: 'Income Statement & Net Margin', id: 'Laporan Laba Rugi & Margin Bersih' },
+  ],
+  'belajar-animasi': [
+    { en: 'Home Hero & Natural Search', id: 'Beranda Hero & Pencarian Natural' },
+    { en: '14-Pattern Catalogue (Dark Mode)', id: 'Katalog 14 Eksperimen (Mode Gelap)' },
+    { en: 'ScrollTrigger Pin & Scrub Stage', id: 'Demo Interaktif Pin & Scrub' },
+    { en: 'Interactive 3D WebGL (R3F)', id: 'Demo 3D WebGL Interaktif (R3F)' },
+    { en: 'SVG Motion Path Tracker', id: 'Demo SVG Motion Path Interaktif' },
+    { en: 'Shiki Code & Copyable AI Prompt', id: 'Kode Sumber Shiki & Prompt AI' },
   ],
 };
 

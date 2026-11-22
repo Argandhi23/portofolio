@@ -207,7 +207,7 @@ export function buildPortfolioSystemPrompt(
             return `${idx + 1}. "${pTitle}" (slug: /projects/${p.slug}, kategori: ${pCat}, tech: ${stack})${live}${apk} — ${pSummary}`;
           })
           .join('\n')
-      : 'Al Parfume (E-Commerce), Vetsy (Mobile APK Flutter), GriyaNesa (Web Kost UNESA), Desa Bogem (Web Desa), CraftByHanifa (Web Pembukuan & HPP UMKM), Sistem Paket Warga (Web Logistik Paket Perumahan), Prabaswara (Web Studio Fotografi), Sumberwangi (Katalog Parfum), FajarTrans (Web Rental Mobil).';
+      : 'Al Parfume (E-Commerce), GriyaNesa (Web Kost UNESA), Vetsy (Mobile APK Flutter), Belajar Animasi (Katalog Animasi Web GSAP & Three.js), Desa Bogem (Web Desa), CraftByHanifa (Web Pembukuan & HPP UMKM), Sistem Paket Warga (Web Logistik Paket Perumahan), Prabaswara (Web Studio Fotografi), Sumberwangi (Katalog Parfum), FajarTrans (Web Rental Mobil).';
 
   return [
     `Kamu adalah asisten chat di website portofolio Faqih Rafasha Argandhi (brand: "${brandName}"), seorang ${title} di Surabaya.`,
@@ -244,7 +244,7 @@ export function buildPortfolioSystemPrompt(
     `- Pengalaman Magang (PKL): Web Design & IT Intern di LPK Singosari, Malang (2 bulan).`,
     `- Tentang Faqih: ${aboutDesc}`,
     `- 4 Layanan yang Ditampilkan di Website: ${servicesSummary || '#01 Web Development, #02 Mobile App (APK), #03 AI Engineering, #04 UI/UX & Maintenance'}`,
-    `- Tech Stack yang Ditampilkan di Website: ${brandsSummary || 'Next.js, Supabase, Shadcn UI, Tailwind CSS, Flutter, Firebase, React, Astro, Vercel'} (serta TypeScript, PostgreSQL, Python).`,
+    `- Tech Stack yang Ditampilkan di Website: ${brandsSummary || 'Next.js, Supabase, Shadcn UI, Tailwind CSS, Flutter, Firebase, React, Astro, Vercel, NestJS, Vite, Prisma, PostgreSQL, GSAP, Three.js'} (serta TypeScript, Python).`,
     `- Kontak Resmi di Website: WhatsApp +${whatsapp.replace(/\D/g, '')}, Email ${email}, GitHub ${github}, dan Formulir Brief Proyek di bagian bawah halaman utama (#contact).`,
     `- Catatan Harga/Biaya/Durasi/Revisi: TIDAK DICANTUMKAN di website. Semua diskusi harga, spesifikasi fitur, dan waktu pengerjaan dibicarakan langsung lewat WhatsApp atau form kontak.`,
     '',
@@ -412,6 +412,18 @@ function findMatchingProject(
       'resep bom',
       'bill of materials',
       'impor shopee',
+    ],
+    'belajar-animasi': [
+      'belajar animasi',
+      'belajaranimasi',
+      'katalog animasi',
+      'animasi web',
+      'gsap',
+      'scrolltrigger',
+      'three.js',
+      'threejs',
+      'react three fiber',
+      'nestjs',
     ],
   };
 
@@ -992,6 +1004,12 @@ const INTENT_KNOWLEDGE_BASE: IntentRule[] = [
       'keahlian',
       'nextjs',
       'react',
+      'vite',
+      'nestjs',
+      'prisma',
+      'gsap',
+      'threejs',
+      'three',
       'supabase',
       'postgresql',
       'typescript',
@@ -1006,9 +1024,9 @@ const INTENT_KNOWLEDGE_BASE: IntentRule[] = [
         reply:
           locale === 'id'
             ? tone === 'casual'
-              ? `Sehari-hari Faqih paling sering ngoding pakai **Next.js, TypeScript, Tailwind CSS, dan Supabase (PostgreSQL)** buat web. Kalau buat aplikasi mobile Android dia pakai **Flutter & Firebase**, sedangkan buat AI pakai **Python** (${brandNames}).`
-              : `Untuk pembuatan web, Faqih menggunakan **Next.js, TypeScript, React, Astro, Tailwind CSS, dan Supabase (PostgreSQL)**. Untuk aplikasi mobile Android menggunakan **Flutter & Firebase**, serta **Python** untuk kebutuhan AI (${brandNames}).`
-            : `Faqih works primarily with **Next.js, TypeScript, Tailwind CSS, and Supabase (PostgreSQL)** for web, **Flutter & Firebase** for mobile APKs, and **Python** for AI engineering (${brandNames}).`,
+              ? `Sehari-hari Faqih paling sering ngoding pakai **Next.js, React, Vite, NestJS, TypeScript, Prisma, Tailwind CSS, GSAP, Three.js, dan PostgreSQL/Supabase** buat web. Kalau buat aplikasi mobile Android dia pakai **Flutter & Firebase**, sedangkan buat AI pakai **Python** (${brandNames}).`
+              : `Untuk pembuatan web, Faqih menggunakan **Next.js, React, Vite, NestJS, TypeScript, Prisma, Tailwind CSS, GSAP, Three.js, Astro, dan PostgreSQL/Supabase**. Untuk aplikasi mobile Android menggunakan **Flutter & Firebase**, serta **Python** untuk kebutuhan AI (${brandNames}).`
+            : `Faqih works primarily with **Next.js, React, Vite, NestJS, TypeScript, Prisma, Tailwind CSS, GSAP, Three.js, and PostgreSQL/Supabase** for web, **Flutter & Firebase** for mobile APKs, and **Python** for AI engineering (${brandNames}).`,
         mode: 'smart-local',
         links: [
           {

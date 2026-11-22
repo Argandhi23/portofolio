@@ -346,17 +346,23 @@ select * from (values
 ) as v(number_label, title, display_order, is_active)
 where not exists (select 1 from public.services limit 1);
 
--- Insert 9 tech stack default jika tabel masih kosong
-insert into public.brands (name, display_order, is_active)
+-- Insert 15 tech stack default jika tabel masih kosong
+insert into public.brands (name, website_url, display_order, is_active)
 select * from (values
-  ('Next.js', 1, true),
-  ('Supabase', 2, true),
-  ('Shadcn UI', 3, true),
-  ('Tailwind CSS', 4, true),
-  ('Flutter', 5, true),
-  ('Firebase', 6, true),
-  ('React', 7, true),
-  ('Astro', 8, true),
-  ('Vercel', 9, true)
-) as v(name, display_order, is_active)
+  ('Next.js', 'https://nextjs.org', 1, true),
+  ('Supabase', 'https://supabase.com', 2, true),
+  ('Shadcn UI', 'https://ui.shadcn.com', 3, true),
+  ('Tailwind CSS', 'https://tailwindcss.com', 4, true),
+  ('Flutter', 'https://flutter.dev', 5, true),
+  ('Firebase', 'https://firebase.google.com', 6, true),
+  ('React', 'https://react.dev', 7, true),
+  ('Astro', 'https://astro.build', 8, true),
+  ('Vercel', 'https://vercel.com', 9, true),
+  ('NestJS', 'https://nestjs.com', 10, true),
+  ('Vite', 'https://vite.dev', 11, true),
+  ('Prisma', 'https://www.prisma.io', 12, true),
+  ('PostgreSQL', 'https://www.postgresql.org', 13, true),
+  ('GSAP', 'https://gsap.com', 14, true),
+  ('Three.js', 'https://threejs.org', 15, true)
+) as v(name, website_url, display_order, is_active)
 where not exists (select 1 from public.brands limit 1);

@@ -152,7 +152,7 @@ export function TechLogo({
 
   // PostgreSQL
   if (normalized.includes('postgres')) {
-    const stroke = monochrome ? 'currentColor' : '#336791';
+    const stroke = monochrome ? 'currentColor' : '#4E8EC2';
     return (
       <svg viewBox="0 0 24 24" className={className} fill="none" {...props}>
         <path
@@ -162,6 +162,99 @@ export function TechLogo({
           strokeLinejoin="round"
         />
         <path d="M8 12c.5 1.5 2 2 4 2s3.5-.5 4-2" stroke={stroke} strokeWidth="1.9" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  // NestJS
+  if (normalized.includes('nest')) {
+    const fill = monochrome ? 'currentColor' : '#E0234E';
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" {...props}>
+        <path
+          d="M19.8 11.4c-.3-2.9-1.7-5.6-4-7.3-.4-.3-.9.1-.8.5.3 1.4.1 2.7-.6 3.7-.9-2.4-2.8-4.2-5.4-5.1-.5-.2-.9.3-.7.8.7 1.7.7 3.5-.2 5-1.1-.8-2.2-1.1-3.3-.9-.4.1-.6.6-.3.9 1.1 1.2 1.5 2.7 1.1 4.4-.5 2.4.3 4.8 2.2 6.4 1.6 1.3 3.7 1.9 5.8 1.6 3.9-.5 6.6-4.4 6.2-10zm-4.1 5.1c-1.1 1.1-2.8 1.5-4.3 1.1-1.3-.4-2.2-1.4-2.4-2.7-.2-1.1.3-2.3 1.3-2.9.3-.2.7 0 .7.4 0 .8.4 1.5 1.2 1.8.9.3 1.9-.1 2.4-.9.4-.6.4-1.4.1-2.1-.2-.4.3-.8.6-.5 1.4 1.1 1.8 4.2.4 5.8z"
+          fill={fill}
+        />
+      </svg>
+    );
+  }
+
+  // Vite
+  if (normalized.includes('vite')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" {...props}>
+        <path
+          d="M21.5 4.2L12.6 20.1c-.3.5-1 .5-1.2 0L2.5 4.2c-.3-.5.1-1.1.7-1l8.8 1.6c.1 0 .2 0 .4 0l8.4-1.6c.6-.1 1 .5.7 1z"
+          fill={monochrome ? 'none' : '#646CFF'}
+          stroke={monochrome ? 'currentColor' : '#9499FF'}
+          strokeWidth={monochrome ? '1.8' : '0.8'}
+          strokeLinejoin="round"
+        />
+        <path
+          d="M15.8 2.5L9.8 3.7c-.2 0-.4.2-.4.5l-.4 6.2c0 .3.3.5.5.4l1.7-.4c.3-.1.6.2.5.5l-.5 2.5c-.1.3.2.6.5.5l1-.3c.3-.1.6.2.5.5l-.8 3.8c-.1.4.4.6.7.2l4.8-7.4c.2-.3-.1-.7-.4-.6l-1.9.4c-.3.1-.6-.2-.5-.5l1.3-6.2c.1-.3-.2-.6-.6-.5z"
+          fill={monochrome ? 'currentColor' : '#FFCA28'}
+        />
+      </svg>
+    );
+  }
+
+  // Prisma
+  if (normalized.includes('prisma')) {
+    const color = monochrome ? 'currentColor' : '#2DD4BF';
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" {...props}>
+        <path
+          d="M10.9 2.6L4.2 14.3c-.3.6-.3 1.3.1 1.8l2.9 4.5c.4.6 1.1.9 1.8.7l10.2-3.1c.9-.3 1.4-1.2 1-2.1L13.4 2.6c-.5-1-2-1-2.5 0z"
+          stroke={color}
+          strokeWidth="1.9"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M11.6 4.8L8.4 19.6"
+          stroke={color}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  // GSAP
+  if (normalized.includes('gsap')) {
+    const fill = monochrome ? 'currentColor' : '#0AE448';
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" {...props}>
+        <path
+          d="M12.2 2.5C7 2.5 3 6.6 3 12s4 9.5 9.2 9.5c4.8 0 8.5-3.3 8.8-8.3v-1.9h-8.8v3.1h5.1c-.5 2.3-2.4 3.7-5 3.7-3.2 0-5.6-2.5-5.6-6.1s2.4-6.1 5.6-6.1c1.9 0 3.5.8 4.5 2.1l2.6-2.4C17.8 3.6 15.3 2.5 12.2 2.5z"
+          fill={fill}
+        />
+      </svg>
+    );
+  }
+
+  // Three.js
+  if (normalized.includes('three')) {
+    const stroke = monochrome ? 'currentColor' : '#FFFFFF';
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" {...props}>
+        <path
+          d="M3.5 4.2L20.8 9.2L8.2 21L3.5 4.2Z"
+          stroke={stroke}
+          strokeWidth="1.7"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12.1 6.7L14.5 15.1L5.8 12.6L12.1 6.7Z"
+          stroke={stroke}
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M9 9.7L13.3 10.9L10.2 13.8L9 9.7Z"
+          stroke={stroke}
+          strokeWidth="1.2"
+          strokeLinejoin="round"
+        />
       </svg>
     );
   }
