@@ -153,7 +153,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
           <h1 className="text-xl font-bold tracking-tight text-white">
             Layanan
           </h1>
-          <span className="rounded-full bg-[#181818] border border-white/[0.08] px-2.5 py-0.5 text-xs font-bold text-[#9E1B32]">
+          <span className="rounded-full bg-[#181818] border border-white/[0.08] px-2.5 py-0.5 text-xs font-bold text-[#3D6BFF]">
             {services.length}
           </span>
         </div>
@@ -161,7 +161,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-full bg-[#9E1B32] hover:bg-[#B8233E] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-[#3D6BFF] hover:bg-[#5A82FF] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Tambah Layanan</span>
@@ -198,7 +198,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                   key={service.id}
                   className="hover:bg-white/[0.02] transition-colors"
                 >
-                  <td className="py-3.5 pl-5 pr-3 font-mono font-bold text-[#9E1B32]">
+                  <td className="py-3.5 pl-5 pr-3 font-mono font-bold text-[#3D6BFF]">
                     {service.number_label}
                   </td>
                   <td className="px-3 py-3.5">
@@ -269,7 +269,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
           <div className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#121212] p-6">
             <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5 mb-4">
               <div className="flex items-center gap-2 text-white">
-                <Sparkles className="h-4 w-4 text-[#9E1B32]" />
+                <Sparkles className="h-4 w-4 text-[#3D6BFF]" />
                 <h3 className="text-sm font-bold">
                   {editingService ? 'Edit Layanan' : 'Tambah Layanan'}
                 </h3>
@@ -301,7 +301,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                   value={numberLabel}
                   onChange={(e) => setNumberLabel(e.target.value)}
                   placeholder="#01"
-                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white font-mono focus:border-[#9E1B32] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white font-mono focus:border-[#3D6BFF] focus:outline-none"
                 />
               </div>
 
@@ -324,7 +324,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                   placeholder={
                     activeLang === 'en' ? 'Web Development' : 'Pengembangan Web'
                   }
-                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#9E1B32] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#3D6BFF] focus:outline-none"
                 />
               </div>
 
@@ -339,7 +339,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                     onChange={(e) =>
                       setDisplayOrder(parseInt(e.target.value, 10) || 0)
                     }
-                    className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#9E1B32] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#3D6BFF] focus:outline-none"
                   />
                 </div>
 
@@ -350,7 +350,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                   <select
                     value={isActive ? 'active' : 'inactive'}
                     onChange={(e) => setIsActive(e.target.value === 'active')}
-                    className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#9E1B32] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#3D6BFF] focus:outline-none"
                   >
                     <option value="active">Aktif</option>
                     <option value="inactive">Nonaktif</option>
@@ -370,7 +370,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#9E1B32] px-5 py-1.5 text-xs font-bold text-white hover:bg-[#B8233E] transition disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#3D6BFF] px-5 py-1.5 text-xs font-bold text-white hover:bg-[#5A82FF] transition disabled:opacity-50 cursor-pointer"
                 >
                   {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Simpan</span>

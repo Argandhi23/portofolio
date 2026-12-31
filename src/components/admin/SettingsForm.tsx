@@ -135,7 +135,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
   };
 
   const inputClass =
-    'mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:border-[#9E1B32] focus:outline-none transition-colors';
+    'mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:border-[#3D6BFF] focus:outline-none transition-colors';
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -155,7 +155,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex items-center gap-2 rounded-full bg-[#9E1B32] hover:bg-[#B8233E] px-5 py-2 text-xs font-bold text-white transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#3D6BFF] hover:bg-[#5A82FF] px-5 py-2 text-xs font-bold text-white transition disabled:opacity-50 cursor-pointer"
           >
             {isPending ? (
               <>
@@ -192,7 +192,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       <div className="rounded-2xl border border-white/[0.07] bg-[#121212] p-5 sm:p-6 space-y-5">
         <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
           <div className="flex items-center gap-2.5 text-white">
-            <Sparkles className="h-4 w-4 text-[#9E1B32]" />
+            <Sparkles className="h-4 w-4 text-[#3D6BFF]" />
             <h2 className="text-sm font-bold">Hero Section</h2>
             <span className="rounded-full bg-[#181818] border border-white/[0.07] px-2.5 py-0.5 text-[10px] font-mono text-white/60">
               Visual 3D Aktif
@@ -204,7 +204,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/55">
-              Nama Brand <span className="text-[#9E1B32]">*</span>
+              Nama Brand <span className="text-[#3D6BFF]">*</span>
             </label>
             <input
               type="text"
@@ -276,7 +276,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       <div className="rounded-2xl border border-white/[0.07] bg-[#121212] p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
           <div className="flex items-center gap-2.5 text-white">
-            <User className="h-4 w-4 text-[#9E1B32]" />
+            <User className="h-4 w-4 text-[#3D6BFF]" />
             <h2 className="text-sm font-bold">Tentang (About)</h2>
           </div>
           <AdminLangTabs value={activeLang} onChange={setActiveLang} />
@@ -324,7 +324,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       {/* Section 3: Contact & CTA */}
       <div className="rounded-2xl border border-white/[0.07] bg-[#121212] p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2.5 text-white border-b border-white/[0.07] pb-3.5">
-          <Mail className="h-4 w-4 text-[#9E1B32]" />
+          <Mail className="h-4 w-4 text-[#3D6BFF]" />
           <h2 className="text-sm font-bold">Kontak & Tautan</h2>
         </div>
 
@@ -333,7 +333,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/55">
               Email
             </label>
-            <div className="mt-1.5 flex items-center rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2.5 text-sm focus-within:border-[#9E1B32] transition-colors">
+            <div className="mt-1.5 flex items-center rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2.5 text-sm focus-within:border-[#3D6BFF] transition-colors">
               <Mail className="h-3.5 w-3.5 text-white/40 mr-2.5 shrink-0" />
               <input
                 type="email"
@@ -352,9 +352,9 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
 
           <div>
             <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/55">
-              WhatsApp <span className="text-[#9E1B32]">*</span>
+              WhatsApp <span className="text-[#3D6BFF]">*</span>
             </label>
-            <div className="mt-1.5 flex items-center rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2.5 text-sm focus-within:border-[#9E1B32] transition-colors">
+            <div className="mt-1.5 flex items-center rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2.5 text-sm focus-within:border-[#3D6BFF] transition-colors">
               <Phone className="h-3.5 w-3.5 text-white/40 mr-2.5 shrink-0" />
               <input
                 type="text"
@@ -376,7 +376,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/55">
               GitHub URL
             </label>
-            <div className="mt-1.5 flex items-center rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2.5 text-sm focus-within:border-[#9E1B32] transition-colors">
+            <div className="mt-1.5 flex items-center rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2.5 text-sm focus-within:border-[#3D6BFF] transition-colors">
               <Github className="h-3.5 w-3.5 text-white/40 mr-2.5 shrink-0" />
               <input
                 type="url"

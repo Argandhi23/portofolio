@@ -1,195 +1,127 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  notifyScrollPosition,
-  scheduleRemeasure,
-} from '@/components/motion/scroll-coordinator';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-interface SmoothScrollProviderProps {
-  children: React.ReactNode;
-}
+import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 
 /**
- * Featherlight, ultra-responsive smooth scrolling powered by official Lenis + GSAP ScrollTrigger sync.
- * - Tuned with `lerp: 0.12` & `wheelMultiplier: 1.05` so scrolling feels effortless, crisp, and buttery (zero drag/heaviness).
- * - Syncs directly into both GSAP ScrollTrigger and the Zero-Reflow ScrollCoordinator inside the same requestAnimationFrame tick.
- * - Preserves 100% native touch scrolling on mobile devices.
+ * Lenis on desktop pointers, native scrolling on touch and with reduced motion.
+ * Lenis runs on GSAP's ticker so smoothing and scrubbed animations share one frame.
  */
-export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+export function SmoothScrollProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
+  const isFirstPage = useRef(true);
+  const isHistoryStep = useRef(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    const onPopState = () => {
+      isHistoryStep.current = true;
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(pointer: fine)');
+    let stop: (() => void) | null = null;
 
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const start = () => {
+      stop?.();
+      stop = null;
+      if (reduced.matches || !finePointer.matches) return;
 
-    if (prefersReduced || !isFinePointer) {
-      return;
-    }
+      const lenis = new Lenis({
+        autoRaf: false,
+        lerp: 0.12,
+        smoothWheel: true,
+        syncTouch: false,
+        anchors: true,
+        allowNestedScroll: true,
+        stopInertiaOnNavigate: true,
+      });
+      const tick = (time: number) => lenis.raf(time * 1000);
+      const unsubscribe = lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+      lenisRef.current = lenis;
 
-    const lenis = new Lenis({
-      autoRaf: true,
-      lerp: 0.12,
-      wheelMultiplier: 1.05,
-      smoothWheel: true,
-      syncTouch: false,
-      anchors: { offset: -24 },
-      autoToggle: false,
-      allowNestedScroll: true,
-      stopInertiaOnNavigate: true,
-    });
-
-    lenisRef.current = lenis;
-
-    const unsubscribe = lenis.on('scroll', (instance) => {
-      notifyScrollPosition(instance.scroll);
-      ScrollTrigger.update();
-    });
-
-    const syncPortalState = () => {
-      const portalPhase = document.documentElement.dataset.heroPortal;
-      if (
-        portalPhase === 'hero' ||
-        portalPhase === 'entering' ||
-        portalPhase === 'exiting'
-      ) {
-        lenis.scrollTo(0, { immediate: true, force: true });
-        lenis.stop();
-      } else {
-        document.documentElement.style.removeProperty('overflow');
-        document.body.style.removeProperty('overflow');
-        document.documentElement.classList.remove('lenis-stopped');
-        lenis.start();
-        lenis.resize();
-        window.requestAnimationFrame(() => {
-          ScrollTrigger.refresh();
-        });
-      }
+      stop = () => {
+        gsap.ticker.remove(tick);
+        unsubscribe();
+        lenis.destroy();
+        lenisRef.current = null;
+      };
     };
 
-    syncPortalState();
-    window.addEventListener('hero-portal-change', syncPortalState);
-
+    start();
+    reduced.addEventListener('change', start);
     return () => {
-      window.removeEventListener('hero-portal-change', syncPortalState);
-      unsubscribe();
-      lenis.destroy();
-      lenisRef.current = null;
+      reduced.removeEventListener('change', start);
+      stop?.();
     };
   }, []);
 
-  // Unlock scroll, restart Lenis if leaving Home portal, and re-measure geometry after Next.js route transitions
+  // After a route change: go to the hash target (or the top) once layout and fonts settle.
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    let cancelled = false;
+    const cancel = () => {
+      cancelled = true;
+    };
 
-    if (pathname !== '/') {
-      delete document.documentElement.dataset.heroPortal;
-    }
+    const settle = () => {
+      if (cancelled) return;
+      ScrollTrigger.refresh();
+      lenisRef.current?.resize();
 
-    const portalPhase = document.documentElement.dataset.heroPortal;
-    const isPortalLocked =
-      pathname === '/' &&
-      (portalPhase === 'hero' ||
-        portalPhase === 'entering' ||
-        portalPhase === 'exiting');
-
-    if (!isPortalLocked) {
-      document.documentElement.style.removeProperty('overflow');
-      document.body.style.removeProperty('overflow');
-      document.documentElement.classList.remove('lenis-stopped');
-    }
-
-    const instance = lenisRef.current;
-    if (instance) {
-      if (isPortalLocked) {
-        instance.scrollTo(0, { immediate: true, force: true });
-        instance.stop();
-      } else {
-        instance.start();
-        if (!window.location.hash) {
-          instance.scrollTo(0, { immediate: true, force: true });
-        }
-        instance.resize();
-      }
-    } else if (!isPortalLocked && !window.location.hash) {
-      window.scrollTo(0, 0);
-    }
-
-    notifyScrollPosition(window.scrollY);
-    scheduleRemeasure();
-
-    // Next's hash jump can run before ScrollTrigger inserts the gallery pin spacer.
-    // Resolve the destination again AFTER refresh, using the final document geometry.
-    const routeHash = window.location.hash;
-    let interrupted = false;
-    let disposed = false;
-    const cancelAlignment = () => { interrupted = true; };
-    const alignRouteHash = () => {
-      if (disposed || interrupted || !routeHash || routeHash === '#home' || window.location.hash !== routeHash) return;
-      const phase = document.documentElement.dataset.heroPortal;
-      if (phase === 'hero' || phase === 'entering' || phase === 'exiting') return;
-      let target: HTMLElement | null;
+      const hash = window.location.hash;
+      if (!hash || hash === '#home') return;
+      let target: HTMLElement | null = null;
       try {
-        target = document.getElementById(decodeURIComponent(routeHash.slice(1)));
+        target = document.getElementById(decodeURIComponent(hash.slice(1)));
       } catch {
-        return;
+        return; // Malformed fragment such as "#%"
       }
       if (!target) return;
-      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 24);
+      const top = target.getBoundingClientRect().top + window.scrollY;
       if (lenisRef.current) {
         lenisRef.current.scrollTo(top, { immediate: true, force: true });
       } else {
         window.scrollTo({ top, behavior: 'instant' });
       }
-      notifyScrollPosition(window.scrollY);
     };
-    const refreshRouteLayout = () => {
-      if (disposed) return;
-      ScrollTrigger.refresh();
-      if (lenisRef.current && !isPortalLocked) {
-        lenisRef.current.start();
-        // Lenis must see the new pin spacing before clamping the destination.
-        lenisRef.current.resize();
-      }
-      alignRouteHash();
-      scheduleRemeasure();
-    };
-    window.addEventListener('wheel', cancelAlignment, { passive: true });
-    window.addEventListener('touchstart', cancelAlignment, { passive: true });
-    window.addEventListener('pointerdown', cancelAlignment, { passive: true });
-    window.addEventListener('keydown', cancelAlignment);
 
-    const rafId = window.requestAnimationFrame(refreshRouteLayout);
-    const settleTimer = window.setTimeout(refreshRouteLayout, 150);
-    // Fonts can change the about section's height after the first layout pass.
-    void document.fonts.ready.then(() => {
-      if (!disposed && !interrupted) refreshRouteLayout();
-    });
+    // Reloads and Back/Forward keep the position the browser restores.
+    const keepPosition = isFirstPage.current || isHistoryStep.current;
+    isFirstPage.current = false;
+    isHistoryStep.current = false;
+    if (!window.location.hash && !keepPosition) {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    events.forEach((name) =>
+      window.addEventListener(name, cancel, { passive: true })
+    );
+    const frame = window.requestAnimationFrame(settle);
+    const timer = window.setTimeout(settle, 160);
+    void document.fonts.ready.then(settle);
 
     return () => {
-      disposed = true;
-      window.cancelAnimationFrame(rafId);
-      window.clearTimeout(settleTimer);
-      window.removeEventListener('wheel', cancelAlignment);
-      window.removeEventListener('touchstart', cancelAlignment);
-      window.removeEventListener('pointerdown', cancelAlignment);
-      window.removeEventListener('keydown', cancelAlignment);
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      events.forEach((name) => window.removeEventListener(name, cancel));
     };
   }, [pathname]);
 

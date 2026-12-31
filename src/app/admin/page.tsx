@@ -97,12 +97,12 @@ export default async function AdminDashboardPage() {
             href="/admin/settings"
             className="inline-flex items-center gap-2 rounded-full bg-[#181818] hover:bg-[#202020] border border-white/[0.08] px-4 py-2 text-xs font-semibold text-white/80 hover:text-white transition"
           >
-            <Settings className="h-3.5 w-3.5 text-[#9E1B32]" />
+            <Settings className="h-3.5 w-3.5 text-[#3D6BFF]" />
             <span>Pengaturan</span>
           </Link>
           <Link
             href="/admin/projects/new"
-            className="inline-flex items-center gap-2 rounded-full bg-[#9E1B32] hover:bg-[#B8233E] px-4 py-2 text-xs font-bold text-white transition"
+            className="inline-flex items-center gap-2 rounded-full bg-[#3D6BFF] hover:bg-[#5A82FF] px-4 py-2 text-xs font-bold text-white transition"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Tambah Project</span>
@@ -130,16 +130,16 @@ export default async function AdminDashboardPage() {
                 href={item.href}
                 className={`group rounded-2xl border p-4 transition-colors flex items-center justify-between ${
                   item.highlight
-                    ? 'border-[#9E1B32]/45 bg-[#151213] hover:border-[#9E1B32]'
+                    ? 'border-[#3D6BFF]/45 bg-[#151213] hover:border-[#3D6BFF]'
                     : 'border-white/[0.07] bg-[#121212] hover:border-white/[0.16]'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-xl bg-[#181818] border border-white/[0.07] text-[#9E1B32] flex items-center justify-center">
+                  <div className="h-9 w-9 rounded-xl bg-[#181818] border border-white/[0.07] text-[#3D6BFF] flex items-center justify-center">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-white group-hover:text-[#9E1B32] transition-colors">
+                    <h3 className="text-xs font-bold text-white group-hover:text-[#3D6BFF] transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-[11px] text-white/50 mt-0.5">

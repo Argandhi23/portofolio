@@ -218,7 +218,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex items-center gap-2 rounded-full bg-[#9E1B32] hover:bg-[#B8233E] px-5 py-2 text-xs font-bold text-white shadow-lg shadow-[#9E1B32]/20 transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#3D6BFF] hover:bg-[#5A82FF] px-5 py-2 text-xs font-bold text-white shadow-lg shadow-[#3D6BFF]/20 transition disabled:opacity-50 cursor-pointer"
           >
             {isPending ? (
               <>
@@ -262,7 +262,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                 className="block text-xs font-medium uppercase tracking-wider text-zinc-400"
               >
                 Judul ({activeLang.toUpperCase()}){' '}
-                <span className="text-[#9E1B32]">*</span>
+                <span className="text-[#3D6BFF]">*</span>
               </label>
               <input
                 id="title"
@@ -270,7 +270,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                 value={titlePair[activeLang]}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="Al Parfume"
-                className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#9E1B32] focus:outline-none focus:ring-1 focus:ring-[#9E1B32]"
+                className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#3D6BFF] focus:outline-none focus:ring-1 focus:ring-[#3D6BFF]"
               />
               {fieldErrors.title && (
                 <p className="mt-1 text-xs text-red-400">
@@ -286,7 +286,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                   htmlFor="slug"
                   className="block text-xs font-medium uppercase tracking-wider text-zinc-400"
                 >
-                  Slug URL <span className="text-[#9E1B32]">*</span>
+                  Slug URL <span className="text-[#3D6BFF]">*</span>
                 </label>
                 <button
                   type="button"
@@ -306,7 +306,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                   )}
                 </button>
               </div>
-              <div className="mt-1.5 flex rounded-lg border border-zinc-800 bg-zinc-900/80 overflow-hidden focus-within:border-[#9E1B32] focus-within:ring-1 focus-within:ring-[#9E1B32]">
+              <div className="mt-1.5 flex rounded-lg border border-zinc-800 bg-zinc-900/80 overflow-hidden focus-within:border-[#3D6BFF] focus-within:ring-1 focus-within:ring-[#3D6BFF]">
                 <span className="inline-flex items-center px-3 text-xs text-zinc-500 bg-zinc-900 border-r border-zinc-800">
                   /projects/
                 </span>
@@ -334,7 +334,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                   className="block text-xs font-medium uppercase tracking-wider text-zinc-400"
                 >
                   Kategori ({activeLang.toUpperCase()}){' '}
-                  <span className="text-[#9E1B32]">*</span>
+                  <span className="text-[#3D6BFF]">*</span>
                 </label>
                 <input
                   id="category"
@@ -347,7 +347,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                     }))
                   }
                   placeholder="E-Commerce"
-                  className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#9E1B32] focus:outline-none focus:ring-1 focus:ring-[#9E1B32]"
+                  className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#3D6BFF] focus:outline-none focus:ring-1 focus:ring-[#3D6BFF]"
                 />
                 {fieldErrors.category && (
                   <p className="mt-1 text-xs text-red-400">
@@ -368,7 +368,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                       }
                       className={`text-[10px] px-2 py-0.5 rounded-md border transition ${
                         categoryPair[activeLang] === cat
-                          ? 'border-[#9E1B32]/50 bg-[#9E1B32]/10 text-[#C7254E]'
+                          ? 'border-[#3D6BFF]/50 bg-[#3D6BFF]/10 text-[#C7254E]'
                           : 'border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700'
                       }`}
                     >
@@ -391,7 +391,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Al Parfume Official"
-                  className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#9E1B32] focus:outline-none focus:ring-1 focus:ring-[#9E1B32]"
+                  className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#3D6BFF] focus:outline-none focus:ring-1 focus:ring-[#3D6BFF]"
                 />
               </div>
             </div>
@@ -419,7 +419,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                     ? '1-sentence project summary...'
                     : 'Ringkasan 1 kalimat...'
                 }
-                className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#9E1B32] focus:outline-none focus:ring-1 focus:ring-[#9E1B32]"
+                className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#3D6BFF] focus:outline-none focus:ring-1 focus:ring-[#3D6BFF]"
               />
             </div>
           </div>
@@ -451,7 +451,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                     }
                     className={`text-xs px-2.5 py-1 rounded-lg border transition flex items-center gap-1.5 ${
                       isSelected
-                        ? 'border-[#9E1B32]/50 bg-[#9E1B32]/20 text-[#E04D70] font-semibold shadow-sm'
+                        ? 'border-[#3D6BFF]/50 bg-[#3D6BFF]/20 text-[#8FB0FF] font-semibold shadow-sm'
                         : 'border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                     }`}
                   >
@@ -479,7 +479,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                   }
                 }}
                 placeholder="Tambah teknologi..."
-                className="flex-1 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-[#9E1B32] focus:outline-none"
+                className="flex-1 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-[#3D6BFF] focus:outline-none"
               />
               <button
                 type="button"
@@ -497,7 +497,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                 {techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#9E1B32]/30 bg-[#9E1B32]/10 px-2.5 py-1 text-xs font-semibold text-[#E04D70]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#3D6BFF]/30 bg-[#3D6BFF]/10 px-2.5 py-1 text-xs font-semibold text-[#8FB0FF]"
                   >
                     <span>{tech}</span>
                     <button
@@ -568,7 +568,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                     ? '## Project Goal\n\n...\n\n## Key Features\n\n- ...\n\n## Result\n\n...'
                     : '## Tujuan Proyek\n\n...\n\n## Fitur Utama\n\n- ...\n\n## Hasil\n\n...'
                 }
-                className="w-full font-mono rounded-lg border border-zinc-800 bg-zinc-900/80 p-3.5 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#9E1B32] focus:outline-none focus:ring-1 focus:ring-[#9E1B32] leading-relaxed"
+                className="w-full font-mono rounded-lg border border-zinc-800 bg-zinc-900/80 p-3.5 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#3D6BFF] focus:outline-none focus:ring-1 focus:ring-[#3D6BFF] leading-relaxed"
               />
             ) : (
               <div className="min-h-[280px] rounded-lg border border-zinc-800 bg-zinc-900/40 p-4 text-xs text-zinc-200 prose prose-invert max-w-none">
@@ -631,7 +631,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                 type="button"
                 onClick={() => setIsFeatured((prev) => !prev)}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  isFeatured ? 'bg-[#9E1B32]' : 'bg-zinc-800'
+                  isFeatured ? 'bg-[#3D6BFF]' : 'bg-zinc-800'
                 }`}
               >
                 <span
@@ -657,7 +657,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                 onChange={(e) =>
                   setDisplayOrder(parseInt(e.target.value, 10) || 0)
                 }
-                className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2 text-sm text-zinc-100 focus:border-[#9E1B32] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2 text-sm text-zinc-100 focus:border-[#3D6BFF] focus:outline-none"
               />
             </div>
 
@@ -670,7 +670,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                 >
                   Live URL
                 </label>
-                <div className="mt-1.5 flex items-center rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-sm focus-within:border-[#9E1B32] focus-within:ring-1 focus-within:ring-[#9E1B32]">
+                <div className="mt-1.5 flex items-center rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-sm focus-within:border-[#3D6BFF] focus-within:ring-1 focus-within:ring-[#3D6BFF]">
                   <Globe className="h-3.5 w-3.5 text-zinc-500 mr-2 shrink-0" />
                   <input
                     id="projectUrl"
@@ -695,7 +695,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                 >
                   APK URL
                 </label>
-                <div className="mt-1.5 flex items-center rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-sm focus-within:border-[#9E1B32] focus-within:ring-1 focus-within:ring-[#9E1B32]">
+                <div className="mt-1.5 flex items-center rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-sm focus-within:border-[#3D6BFF] focus-within:ring-1 focus-within:ring-[#3D6BFF]">
                   <Smartphone className="h-3.5 w-3.5 text-zinc-500 mr-2 shrink-0" />
                   <input
                     id="apkUrl"
@@ -720,7 +720,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                 >
                   GitHub URL
                 </label>
-                <div className="mt-1.5 flex items-center rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-sm focus-within:border-[#9E1B32] focus-within:ring-1 focus-within:ring-[#9E1B32]">
+                <div className="mt-1.5 flex items-center rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-sm focus-within:border-[#3D6BFF] focus-within:ring-1 focus-within:ring-[#3D6BFF]">
                   <Github className="h-3.5 w-3.5 text-zinc-500 mr-2 shrink-0" />
                   <input
                     id="githubUrl"
@@ -780,7 +780,7 @@ export function ProjectForm({ initialData, isEdit = false }: ProjectFormProps) {
                     value={url}
                     onChange={(e) => handleUpdateGalleryUrl(idx, e.target.value)}
                     placeholder="https://... atau /projects/..."
-                    className="flex-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#9E1B32] focus:outline-none"
+                    className="flex-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#3D6BFF] focus:outline-none"
                   />
                   <button
                     type="button"

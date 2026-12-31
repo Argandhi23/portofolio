@@ -184,6 +184,18 @@ const GALLERY_CAPTION_PRESETS: Record<
     { en: 'Shopee & Offline Sales Orders', id: 'Transaksi Penjualan Shopee & Kasir' },
     { en: 'Income Statement & Net Margin', id: 'Laporan Laba Rugi & Margin Bersih' },
   ],
+  'kubik-society': [
+    { en: 'Product & Stock per Size', id: 'Detail Produk & Stok Ukuran' },
+    { en: 'AI Similar Products', id: 'Rekomendasi Produk Serupa' },
+    { en: 'Campaigns & Promos', id: 'Campaign & Promo' },
+    { en: 'Store Location', id: 'Lokasi Toko' },
+  ],
+  'villa-pondok-rumi': [
+    { en: '6 Room Types & Rates', id: '6 Tipe Kamar & Tarif' },
+    { en: 'Photo Gallery', id: 'Galeri Foto' },
+    { en: 'Availability & Booking', id: 'Ketersediaan & Booking' },
+    { en: 'Order Tracking', id: 'Cek Status Pesanan' },
+  ],
   'belajar-animasi': [
     { en: 'Home Hero & Natural Search', id: 'Beranda Hero & Pencarian Natural' },
     { en: '14-Pattern Catalogue (Dark Mode)', id: 'Katalog 14 Eksperimen (Mode Gelap)' },

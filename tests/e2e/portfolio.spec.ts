@@ -1,9 +1,18 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 // Browser checks must never write visitor analytics to the configured database.
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/track', (route) => route.fulfill({ json: { tracked: false } }));
 });
+
+/** Scrolls by wheel and waits until the smooth scrolling has settled. */
+async function wheel(page: Page, deltaY: number) {
+  await expect(page.locator('html')).toHaveClass(/lenis/);
+  const before = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, deltaY);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).not.toBe(before);
+  await expect(page.locator('html')).not.toHaveClass(/lenis-scrolling/);
+}
 
 test.describe('Argandhi. Portfolio — Public UX, Motion & Security E2E', () => {
   test('renders landing page sections cleanly with strict security headers and zero console errors', async ({
@@ -31,7 +40,7 @@ test.describe('Argandhi. Portfolio — Public UX, Motion & Security E2E', () => 
     expect(pageErrors).toEqual([]);
   });
 
-  test('transforms 2-line button to X and opens fullscreen black mobile overlay blocking whole page', async ({
+  test('transforms 2-line button to X and opens the full-screen mobile menu', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -49,7 +58,7 @@ test.describe('Argandhi. Portfolio — Public UX, Motion & Security E2E', () => 
     // Click to open
     await menuButton.click();
 
-    // Verify mobile navigation inside the full-screen black overlay
+    // Verify mobile navigation inside the full-screen menu
     const mobileNav = page.getByRole('navigation', {
       name: /mobile navigation/i,
     });
@@ -67,27 +76,28 @@ test.describe('Argandhi. Portfolio — Public UX, Motion & Security E2E', () => 
       /rotate\(45deg\)/
     );
 
+    // Escape closes the menu and gives scrolling back
+    await page.keyboard.press('Escape');
+    await expect(mobileNav).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+    await menuButton.click();
+
     await mobileNav.getByRole('link', { name: 'About' }).click();
     await expect(page).toHaveURL(/\/about$/);
     await expect(page.locator('h1')).toContainText(/Engineering With Clarity/i);
   });
 
-  test('reveals floating navbar on scroll on the home page via Portal', async ({
+  test('navbar steps aside while reading down and returns on the way up', async ({
     page,
   }) => {
-    await page.goto('/');
-    const floatingNav = page.getByRole('navigation', {
-      name: /floating navigation/i,
-    });
+    await page.goto('/about');
+    const header = page.locator('header').first();
+    const top = () => header.evaluate((el) => Math.round(el.getBoundingClientRect().bottom));
 
-    // Complete the intentional hero portal before testing document scrolling.
-    await expect(page.getByTestId('intro-preloader')).toHaveCount(0, { timeout: 8000 });
-    await expect.poll(async () => {
-      await page.mouse.wheel(0, 600);
-      return page.evaluate(() => document.documentElement.dataset.heroPortal);
-    }, { timeout: 10000 }).toBe('about');
-    await page.mouse.wheel(0, 400);
-    await expect(floatingNav).toBeVisible();
+    await wheel(page, 900);
+    await expect.poll(top).toBeLessThanOrEqual(0);
+    await wheel(page, -300);
+    await expect.poll(top).toBeGreaterThan(40);
   });
 
   test('supports interactive project filtering on /projects archive page', async ({
@@ -102,7 +112,56 @@ test.describe('Argandhi. Portfolio — Public UX, Motion & Security E2E', () => 
     const searchInput = page.getByRole('searchbox', {
       name: /search projects/i,
     });
-    await expect(searchInput).toBeVisible();
+    const cards = page.locator('main li h2');
+    const total = await cards.count();
+    await searchInput.fill('kubik');
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toHaveText('Kubik Society');
+
+    await searchInput.fill('nothing matches this');
+    await page.getByRole('button', { name: 'Show all projects' }).click();
+    await expect(cards).toHaveCount(total);
+
+    await page.getByRole('tab', { name: 'Mobile App' }).click();
+    await expect.poll(() => cards.count()).toBeLessThan(total);
+
+    await allTab.click();
+    await page.getByRole('button', { name: 'List', exact: true }).click();
+    await expect(page.locator('.index-row')).toHaveCount(total);
+  });
+
+  for (const [slug, title] of [
+    ['kubik-society', 'Kubik Society'],
+    ['villa-pondok-rumi', 'Villa Pondok Rumi'],
+  ]) {
+    test(`shows ${title} on the home page and as a full case study`, async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator(`#projects a[href="/projects/${slug}"]`).first()).toBeAttached();
+
+      await page.goto(`/projects/${slug}`);
+      await expect(page.locator('h1')).toHaveText(title);
+      expect(await page.locator('article h2').count()).toBeGreaterThanOrEqual(3);
+
+      const shots = page.locator('#gallery img');
+      expect(await shots.count()).toBe(4);
+      for (const shot of await shots.all()) {
+        await shot.scrollIntoViewIfNeeded();
+        await expect.poll(() => shot.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      }
+    });
+  }
+
+  test('chat opens after scrolling, keeps its place in the tab order, and closes with Escape', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await wheel(page, 900);
+    await page.getByRole('button', { name: 'Open chat assistant' }).click();
+    const dialog = page.getByRole('dialog', { name: /chat assistant/i });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('textbox')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
   });
 
   test('enforces Defense-in-Depth middleware redirect from /admin to /login when unauthenticated', async ({
@@ -131,7 +190,10 @@ test.describe('Argandhi. Portfolio — Public UX, Motion & Security E2E', () => 
 
     // 2. Scroll to Selected Works and click Al Parfume via client-side navigation while scrolled down
     const alparfumeLink = page.locator('a[href="/projects/alparfume"]').first();
-    await alparfumeLink.scrollIntoViewIfNeeded();
+    // Panels stack, so scroll to the marker of the first one rather than the panel itself
+    await page.locator('[data-sheet-mark]').first().evaluate((mark) => {
+      window.scrollTo({ top: mark.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+    });
     await alparfumeLink.click();
 
     await expect(page).toHaveURL(/\/projects\/alparfume$/);
@@ -185,48 +247,52 @@ test.describe('Argandhi. Portfolio — Public UX, Motion & Security E2E', () => 
     await expect(dialog).not.toBeVisible();
   });
 
-  test('plays full-orange Argandhi. SVG stroke-draw preloader on initial entry, unmounts cleanly, and skips on SPA navigation', async ({
+  test('client navigation starts every page at the top with scrolling available', async ({
     page,
   }) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/');
+    await wheel(page, 1500);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
+    await wheel(page, -200);
 
-    const preloader = page.getByTestId('intro-preloader');
-    await expect(preloader).toBeAttached();
+    for (const route of ['/about', '/projects']) {
+      await page.locator(`header nav a[href="${route}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`${route}$`));
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      await wheel(page, 600);
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
+      await wheel(page, -200);
+    }
+  });
 
-    // Verify pure black background and full brand-orange (#9E1B32) SVG stroke paths
-    const bgColor = await preloader.evaluate(
-      (el) => getComputedStyle(el).backgroundColor
-    );
-    expect(bgColor).toBe('rgb(0, 0, 0)');
-
-    const firstStroke = preloader.locator('svg path').first();
-    await expect(firstStroke).toHaveAttribute('stroke', '#9E1B32');
-
-    // Wait for curtain slide-up exit & clean DOM unmount
-    await expect(preloader).toHaveCount(0, { timeout: 8000 });
-
-    // Navigate via SPA link to /about and verify preloader does NOT replay and scrolling is unlocked
-    await page.locator('header nav a[href="/about"]').first().click();
-    await expect(page).toHaveURL(/\/about$/);
-    await expect(page.getByTestId('intro-preloader')).toHaveCount(0);
-
-    const hasLenisStoppedOnAbout = await page.evaluate(() =>
-      document.documentElement.classList.contains('lenis-stopped')
-    );
-    expect(hasLenisStoppedOnAbout).toBe(false);
-
-    await page.mouse.wheel(0, 600);
-    await expect
-      .poll(async () => page.evaluate(() => window.scrollY))
-      .toBeGreaterThan(50);
-
-    // Navigate via SPA link to /projects and verify scrolling also works cleanly
-    await page.locator('header nav a[href="/projects"]').first().click();
+  test('Back returns to where the visitor was on the previous page', async ({ page }) => {
+    await page.goto('/projects');
+    await page.evaluate(() => window.scrollTo({ top: 1400, behavior: 'instant' }));
+    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(1400);
+    await page.locator('a[href="/projects/kubik-society"]').click();
+    await expect(page).toHaveURL(/kubik-society$/);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+    await page.goBack();
     await expect(page).toHaveURL(/\/projects$/);
-    await page.mouse.wheel(0, 600);
-    await expect
-      .poll(async () => page.evaluate(() => window.scrollY))
-      .toBeGreaterThan(50);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(900);
+  });
+
+  test('keyboard focus always lands on a visible project panel', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/lenis/);
+    await page.locator('#projects').getByRole('link', { name: 'All projects' }).focus();
+    for (let i = 0; i < 5; i++) {
+      await page.keyboard.press('Shift+Tab');
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const { left, top, width, height } = document.activeElement!.getBoundingClientRect();
+            const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+            return document.activeElement!.contains(hit);
+          })
+        )
+        .toBe(true);
+    }
   });
 
   test('switches UI and CMS copy cleanly between EN and ID via Navbar LanguageToggle', async ({

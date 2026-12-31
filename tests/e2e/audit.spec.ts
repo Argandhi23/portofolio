@@ -21,11 +21,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
   });
 }
-test('reduced-motion desktop keeps every featured card within the viewport width', async ({ page }) => {
+test('reduced-motion desktop keeps every featured panel within the viewport width', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const cards = page.locator('[data-gsap-project-card]');
+  const cards = page.locator('[data-sheet]');
   expect(await cards.count()).toBeGreaterThan(1);
   for (const card of await cards.all()) {
     const box = await card.boundingBox();
@@ -42,13 +42,13 @@ test('protected endpoints and recovery form reject unauthenticated requests', as
   expect(reset.url()).toContain('/login');
 });
 
-test('unknown or malformed URL fragments do not break the hero controller', async ({ page }) => {
+test('unknown or malformed URL fragments do not break the page', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   for (const hash of ['#[', '#%']) {
     await page.goto(`/${hash}`);
     await expect(page.locator('#about')).toBeVisible();
-    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.heroPortal)).toBe('about');
+    await expect(page.locator('h1')).toBeVisible();
   }
   expect(errors).toEqual([]);
 });

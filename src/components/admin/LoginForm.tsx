@@ -84,7 +84,7 @@ export function LoginForm() {
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
               placeholder="nama@email.com"
-              className="w-full rounded-2xl border border-white/[0.08] bg-[#181818] py-3 pl-10 pr-3.5 text-xs sm:text-sm text-white placeholder:text-white/30 transition duration-200 focus:border-[#9E1B32] focus:outline-none focus:ring-1 focus:ring-[#9E1B32] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-2xl border border-white/[0.08] bg-[#181818] py-3 pl-10 pr-3.5 text-xs sm:text-sm text-white placeholder:text-white/30 transition duration-200 focus:border-[#3D6BFF] focus:outline-none focus:ring-1 focus:ring-[#3D6BFF] disabled:cursor-not-allowed disabled:opacity-50"
             />
           </div>
           {state?.fieldErrors?.email && (
@@ -107,7 +107,7 @@ export function LoginForm() {
               type="button"
               onClick={handleResetPassword}
               disabled={isPending || isResetPending}
-              className="text-[11px] font-medium text-[#9E1B32] hover:text-[#B8233E] hover:underline focus:outline-none disabled:opacity-50 transition"
+              className="text-[11px] font-medium text-[#3D6BFF] hover:text-[#5A82FF] hover:underline focus:outline-none disabled:opacity-50 transition"
             >
               {isResetPending ? 'Mengirim...' : 'Lupa password?'}
             </button>
@@ -125,14 +125,14 @@ export function LoginForm() {
               required
               disabled={isPending}
               placeholder="••••••••••••"
-              className="w-full rounded-2xl border border-white/[0.08] bg-[#181818] py-3 pl-10 pr-10 text-xs sm:text-sm text-white placeholder:text-white/30 transition duration-200 focus:border-[#9E1B32] focus:outline-none focus:ring-1 focus:ring-[#9E1B32] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-2xl border border-white/[0.08] bg-[#181818] py-3 pl-10 pr-10 text-xs sm:text-sm text-white placeholder:text-white/30 transition duration-200 focus:border-[#3D6BFF] focus:outline-none focus:ring-1 focus:ring-[#3D6BFF] disabled:cursor-not-allowed disabled:opacity-50"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               disabled={isPending}
               aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
-              className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-white/40 hover:text-white focus-visible:outline-2 focus-visible:outline-[#E04D70]"
+              className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-white/40 hover:text-white focus-visible:outline-2 focus-visible:outline-[#8FB0FF]"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -152,7 +152,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="pill-btn w-full flex items-center justify-center gap-3 bg-[#9E1B32] hover:bg-[#B8233E] text-white py-3 px-6 rounded-full text-xs sm:text-sm font-semibold shadow-lg shadow-[#9E1B32]/20 transition duration-200 focus:outline-none focus:ring-2 focus:ring-[#9E1B32]/50 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+          className="w-full flex items-center justify-center gap-3 bg-[#3D6BFF] hover:bg-[#5A82FF] text-white py-3 px-6 rounded-full text-xs sm:text-sm font-semibold shadow-lg shadow-[#3D6BFF]/20 transition duration-200 focus:outline-none focus:ring-2 focus:ring-[#3D6BFF]/50 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
         >
           {isPending ? (
             <>
@@ -162,7 +162,7 @@ export function LoginForm() {
           ) : (
             <>
               <span>Masuk</span>
-              <span className="arrow-circle w-6 h-6 rounded-full bg-white text-[#9E1B32] flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-white text-[#3D6BFF] flex items-center justify-center">
                 <svg
                   className="w-3.5 h-3.5"
                   viewBox="0 0 16 16"

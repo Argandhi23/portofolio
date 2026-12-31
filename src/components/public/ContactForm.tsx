@@ -1,11 +1,13 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { AlertCircle, CheckCircle2, Loader2, MessageSquare } from 'lucide-react';
 import { submitInquiry } from '@/actions/inquiry.actions';
-import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import { useLanguage } from '@/components/public/LanguageProvider';
+import { buttonTone } from '@/components/public/PillButton';
 import { PUBLIC_COPY, tPick } from '@/lib/i18n/dictionary';
+import { cn } from '@/lib/utils';
+
+const submitTone = buttonTone('ink');
 
 interface ContactFormProps {
   recipientEmail: string;
@@ -86,13 +88,12 @@ export function ContactForm({
   };
 
   return (
-    <SpotlightCard className="rounded-[28px] bg-[#121212] border border-white/[0.07] p-7 sm:p-9 shadow-2xl overflow-hidden">
-      <div className="relative z-10">
-        <h3 className="text-white font-bold text-[22px] sm:text-[25px] leading-[1.18] tracking-[-0.025em] mb-6">
+    <div>
+        <h3 className="title mb-8 text-[26px] md:text-[32px]">
           {tPick(PUBLIC_COPY.contactForm.title, lang)}
         </h3>
 
-        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        <form onSubmit={handleSubmit} className="space-y-8" noValidate>
           {/* Hidden Anti-Bot Honeypot Field */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="contact-website-hp">Website</label>
@@ -111,11 +112,11 @@ export function ContactForm({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
               <label
                 htmlFor="contact-name"
-                className="block text-[12px] font-semibold text-white/85"
+                className="block text-[15px] font-medium"
               >
                 {tPick(PUBLIC_COPY.contactForm.nameLabel, lang)}
               </label>
@@ -129,17 +130,17 @@ export function ContactForm({
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="w-full rounded-2xl bg-[#181818] border border-white/[0.08] px-4 py-3 text-[13.5px] text-white placeholder:text-[#7A7A7A] focus:outline-none focus:border-[#9E1B32] transition disabled:opacity-60"
+                className="field"
               />
               {fieldErrors.name?.[0] && (
-                <p className="text-[11.5px] text-red-400">{fieldErrors.name[0]}</p>
+                <p className="mt-2 text-[14px] font-medium text-[#8f1022]">{fieldErrors.name[0]}</p>
               )}
             </div>
 
-            <div className="space-y-1.5">
+            <div>
               <label
                 htmlFor="contact-email"
-                className="block text-[12px] font-semibold text-white/85"
+                className="block text-[15px] font-medium"
               >
                 {tPick(PUBLIC_COPY.contactForm.emailLabel, lang)}
               </label>
@@ -153,18 +154,18 @@ export function ContactForm({
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, email: e.target.value }))
                 }
-                className="w-full rounded-2xl bg-[#181818] border border-white/[0.08] px-4 py-3 text-[13.5px] text-white placeholder:text-[#7A7A7A] focus:outline-none focus:border-[#9E1B32] transition disabled:opacity-60"
+                className="field"
               />
               {fieldErrors.email?.[0] && (
-                <p className="text-[11.5px] text-red-400">{fieldErrors.email[0]}</p>
+                <p className="mt-2 text-[14px] font-medium text-[#8f1022]">{fieldErrors.email[0]}</p>
               )}
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div>
             <label
               htmlFor="contact-subject"
-              className="block text-[12px] font-semibold text-white/85"
+              className="block text-[15px] font-medium"
             >
               {tPick(PUBLIC_COPY.contactForm.subjectLabel, lang)}
             </label>
@@ -177,14 +178,14 @@ export function ContactForm({
               onChange={(e) =>
                 setFormData((prev) => ({ ...prev, subject: e.target.value }))
               }
-              className="w-full rounded-2xl bg-[#181818] border border-white/[0.08] px-4 py-3 text-[13.5px] text-white placeholder:text-[#7A7A7A] focus:outline-none focus:border-[#9E1B32] transition disabled:opacity-60"
+              className="field"
             />
           </div>
 
-          <div className="space-y-1.5">
+          <div>
             <label
               htmlFor="contact-message"
-              className="block text-[12px] font-semibold text-white/85"
+              className="block text-[15px] font-medium"
             >
               {tPick(PUBLIC_COPY.contactForm.messageLabel, lang)}
             </label>
@@ -198,100 +199,51 @@ export function ContactForm({
               onChange={(e) =>
                 setFormData((prev) => ({ ...prev, message: e.target.value }))
               }
-              className="w-full rounded-2xl bg-[#181818] border border-white/[0.08] px-4 py-3 text-[13.5px] text-white placeholder:text-[#7A7A7A] focus:outline-none focus:border-[#9E1B32] transition resize-none disabled:opacity-60"
+              className="field resize-none"
             />
             {fieldErrors.message?.[0] && (
-              <p className="text-[11.5px] text-red-400">{fieldErrors.message[0]}</p>
+              <p className="mt-2 text-[14px] font-medium text-[#8f1022]">{fieldErrors.message[0]}</p>
             )}
           </div>
 
           {statusMessage && (
             <div
               role="status"
-              className={`rounded-2xl border p-4 text-[12.5px] space-y-2.5 ${
+              className={cn(
+                'rounded-xl p-4 text-[16px] leading-[1.5]',
                 statusMessage.type === 'success'
-                  ? 'border-emerald-500/30 bg-emerald-500/10 text-white/95'
-                  : 'border-red-500/30 bg-red-500/10 text-red-200'
-              }`}
+                  ? 'bg-ink text-white'
+                  : 'bg-white text-[#8f1022]'
+              )}
             >
-              <div className="flex items-start gap-2.5">
-                {statusMessage.type === 'success' ? (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                ) : (
-                  <AlertCircle className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />
-                )}
-                <span>{statusMessage.text}</span>
-              </div>
-
+              <p>{statusMessage.text}</p>
               {statusMessage.lastSubmittedBrief && (
-                <div className="pl-6 pt-1">
-                  <a
-                    href={statusMessage.lastSubmittedBrief}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E1B32] hover:text-[#B8233E] transition"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5" />
-                    <span>
-                      {tPick(PUBLIC_COPY.contactForm.pingWa, lang)} &rarr;
-                    </span>
-                  </a>
-                </div>
+                <a
+                  href={statusMessage.lastSubmittedBrief}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link mt-2 inline-block font-semibold"
+                >
+                  {tPick(PUBLIC_COPY.contactForm.pingWa, lang)}
+                </a>
               )}
             </div>
           )}
 
-          <div className="pt-2 flex justify-end">
-            <button
-              type="submit"
-              disabled={isPending}
-              className="pill-btn inline-flex items-center gap-3 bg-[#9E1B32] hover:bg-[#B8233E] text-white pl-5 pr-1.5 py-1.5 rounded-full text-[13px] font-semibold shadow-lg shadow-[#9E1B32]/20 cursor-pointer disabled:opacity-60"
-            >
-              <span>
-                {isPending
-                  ? tPick(PUBLIC_COPY.contactForm.sending, lang)
-                  : tPick(PUBLIC_COPY.contactForm.submit, lang)}
-              </span>
-              <span className="arrow-circle w-7 h-7 rounded-full bg-white text-[#9E1B32] flex items-center justify-center">
-                {isPending ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <span className="arrow-track">
-                    <svg
-                      className="w-3.5 h-3.5 arrow-icon-primary"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <svg
-                      className="w-3.5 h-3.5 arrow-icon-Clone"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                )}
-              </span>
-            </button>
-          </div>
+          <button
+            type="submit"
+            disabled={isPending}
+            style={submitTone.style}
+            className={cn('btn w-full sm:w-auto', submitTone.className)}
+          >
+            {tPick(
+              isPending
+                ? PUBLIC_COPY.contactForm.sending
+                : PUBLIC_COPY.contactForm.submit,
+              lang
+            )}
+          </button>
         </form>
-      </div>
-    </SpotlightCard>
+    </div>
   );
 }

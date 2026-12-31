@@ -18,11 +18,11 @@ export function ResetPasswordForm() {
           <label htmlFor={name} className="block text-sm">{label}</label>
           <input id={name} name={name} type="password" autoComplete="new-password" required minLength={8} maxLength={128}
             disabled={pending} aria-invalid={!!state.fieldErrors?.[name]} aria-describedby={state.fieldErrors?.[name] ? `${name}-error` : undefined}
-            className="w-full rounded-xl border border-white/20 bg-[#121212] px-4 py-3 focus-visible:outline-2 focus-visible:outline-[#E04D70]" />
+            className="w-full rounded-xl border border-white/20 bg-[#121212] px-4 py-3 focus-visible:outline-2 focus-visible:outline-[#8FB0FF]" />
           {state.fieldErrors?.[name] && <p id={`${name}-error`} className="text-sm text-rose-300">{state.fieldErrors[name][0]}</p>}
         </div>
       ))}
-      <button type="submit" disabled={pending} className="rounded-full bg-[#9E1B32] px-6 py-3 text-sm font-semibold disabled:opacity-50">
+      <button type="submit" disabled={pending} className="rounded-full bg-[#3D6BFF] px-6 py-3 text-sm font-semibold disabled:opacity-50">
         {pending ? 'Menyimpan...' : 'Simpan kata sandi'}
       </button>
     </form>
