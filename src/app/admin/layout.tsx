@@ -20,19 +20,19 @@ export default async function AdminLayout({
   const { user } = await requireAdmin();
 
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row bg-[#080808] text-white selection:bg-[#9E1B32] selection:text-white">
+    <div className="flex min-h-screen flex-col lg:flex-row bg-[#080808] text-white selection:bg-[#3D6BFF] selection:text-white">
       {/* Desktop Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden lg:flex w-60 flex-col border-r border-white/[0.07] bg-[#121212]">
         {/* Brand Header */}
         <div className="flex h-16 items-center gap-3 border-b border-white/[0.07] px-5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#9E1B32] text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#3D6BFF] text-white">
             <Sparkles className="h-4 w-4" />
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-sm font-bold tracking-tight text-white">
               Argandhi.
             </span>
-            <span className="text-[10px] uppercase tracking-wider text-[#9E1B32] font-semibold">
+            <span className="text-[10px] uppercase tracking-wider text-[#3D6BFF] font-semibold">
               Admin
             </span>
           </div>
@@ -57,11 +57,11 @@ export default async function AdminLayout({
       <header className="sticky top-0 z-30 lg:hidden border-b border-white/[0.07] bg-[#121212] px-4 py-3 space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#9E1B32] text-white">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#3D6BFF] text-white">
               <Sparkles className="h-3.5 w-3.5" />
             </div>
             <span className="text-sm font-bold tracking-tight text-white">
-              Argandhi. <span className="text-[10px] text-[#9E1B32] uppercase">Admin</span>
+              Argandhi. <span className="text-[10px] text-[#3D6BFF] uppercase">Admin</span>
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -89,7 +89,7 @@ export default async function AdminLayout({
             <Link
               key={link.href}
               href={link.href}
-              className="shrink-0 rounded-full bg-[#181818] border border-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-white/75 hover:text-white hover:border-[#9E1B32]/40"
+              className="shrink-0 rounded-full bg-[#181818] border border-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-white/75 hover:text-white hover:border-[#3D6BFF]/40"
             >
               {link.name}
             </Link>

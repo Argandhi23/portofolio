@@ -1,14 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  ExternalLink,
-  Globe,
-  Smartphone,
-} from 'lucide-react';
 import { getPublicEnv } from '@/lib/env';
 import { pickLocalized } from '@/lib/i18n/localized';
 import {
@@ -19,22 +11,20 @@ import {
 } from '@/lib/queries/portfolio.queries';
 import { resolveGalleryCaption } from '@/lib/queries/project-fallbacks';
 import { formatDisplayDomain, isMobileProject } from '@/lib/utils';
-import { PhoneFrame } from '@/components/public/PhoneFrame';
-import { Github } from '@/components/ui/Icons';
-import { PublicNavbar } from '@/components/public/PublicNavbar';
-import { PillButton } from '@/components/public/PillButton';
+import { getProjectTheme, themeStyle } from '@/lib/project-theme';
+import { PUBLIC_COPY } from '@/lib/i18n/dictionary';
+import { ExpandOnScroll } from '@/components/motion/ExpandOnScroll';
+import { Unfold } from '@/components/motion/Unfold';
+import { CaseStudyArticle } from '@/components/public/CaseStudyArticle';
 import { FooterBookend } from '@/components/public/FooterBookend';
-import { ReadingProgressBar } from '@/components/public/ReadingProgressBar';
 import { ImageLightbox } from '@/components/public/ImageLightbox';
 import { JsonLd } from '@/components/public/JsonLd';
-import {
-  CmsText,
-  LocalizedCaseStudyArticle,
-  T,
-} from '@/components/public/LanguageProvider';
-import { Reveal } from '@/components/motion/Reveal';
-import { ParallaxMedia } from '@/components/motion/ParallaxMedia';
-import { SpotlightCard } from '@/components/motion/SpotlightCard';
+import { CmsText, T } from '@/components/public/LanguageProvider';
+import { PhoneFrame } from '@/components/public/PhoneFrame';
+import { PillButton } from '@/components/public/PillButton';
+import { ProjectShot } from '@/components/public/ProjectShot';
+import { PublicNavbar } from '@/components/public/PublicNavbar';
+import { ReadingProgressBar } from '@/components/public/ReadingProgressBar';
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -91,8 +81,7 @@ export default async function ProjectDetailPage({
 
   const { NEXT_PUBLIC_SITE_URL } = getPublicEnv();
   const brandName = settings?.brand_name || 'Argandhi.';
-  const displayDomain = formatDisplayDomain(project.project_url, project.slug);
-  const galleryCount = project.gallery_urls?.length || 0;
+  const gallery = project.gallery_urls ?? [];
   const cleanTitleEn = pickLocalized(project.title, 'en');
   const cleanSummaryEn = pickLocalized(project.summary, 'en');
   const isMobile = isMobileProject(project);
@@ -111,420 +100,204 @@ export default async function ProjectDetailPage({
   };
 
   return (
-    <main className="min-h-screen bg-[#080808] text-white selection:bg-[#9E1B32] selection:text-white">
+    <main>
       <JsonLd data={caseStudySchema} />
       <ReadingProgressBar />
+      <PublicNavbar
+        brandName={brandName}
+        ctaUrl={settings?.cta_url || '#contact'}
+        topColor={getProjectTheme(project.slug).fg}
+      />
 
-      {/* 1. HERO STAGE */}
-      <div className="relative overflow-hidden pt-7 px-6 sm:px-12">
-        <div
-          aria-hidden="true"
-          className="cinema-horizon-glow pointer-events-none absolute inset-x-0 top-24 h-[640px]"
-        />
-
-        <PublicNavbar
-          brandName={brandName}
-          ctaUrl={settings?.cta_url || '/#contact'}
-          isSubPage
-          surfaceVariant="obsidian"
-        />
-
-        <header className="relative z-10 w-full max-w-[980px] mx-auto pt-14 sm:pt-20 pb-10 sm:pb-14 text-center space-y-5">
-          <Reveal variant="fade-up">
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 rounded-full bg-[#121212] hover:bg-[#1A1A1A] border border-white/[0.1] px-4 py-1.5 text-[12px] font-semibold text-white/85 hover:text-white transition"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#9E1B32]" />
-                <span>
-                  <T en="Projects" id="Proyek" />
-                </span>
+      {/* The project's own colour, ending halfway behind its screenshot */}
+      <div style={themeStyle(project.slug)}>
+        <header className="bg-(--sheet-bg) text-(--sheet-fg)">
+          <div className="shell pt-28 pb-12 md:pt-40 md:pb-16">
+            <p className="text-[16px] font-medium md:text-[19px]">
+              <Link href="/projects" className="link">
+                <T {...PUBLIC_COPY.nav.projects} />
               </Link>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#121212] border border-white/[0.1] px-4 py-1.5 text-[12px] font-semibold text-white">
-                <span className="text-[#9E1B32] font-bold">#</span>
-                <span>
-                  <CmsText value={project.category} />
-                </span>
-              </span>
-            </div>
-          </Reveal>
-
-          <Reveal variant="mask-up" delay={140}>
-            <h1 className="text-white font-bold text-[36px] sm:text-[56px] lg:text-[68px] leading-[0.98] tracking-[-0.04em]">
+              <span aria-hidden="true"> / </span>
+              <CmsText value={project.category} />
+            </p>
+            <h1 className="display unfold-in mt-4 text-[clamp(44px,9.4vw,164px)]">
               <CmsText value={project.title} />
             </h1>
-          </Reveal>
-
-          {project.summary && (
-            <Reveal variant="fade-up" delay={260}>
-              <p className="text-white/75 text-[15.5px] sm:text-[17.5px] leading-[1.6] max-w-2xl mx-auto font-normal">
-                <CmsText value={project.summary} />
-              </p>
-            </Reveal>
-          )}
-
-          <Reveal variant="fade-up" delay={360}>
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-              {project.project_url && (
-                <PillButton href={project.project_url} variant="orange" external>
-                  {displayDomain}
-                </PillButton>
+            <div className="mt-7 grid gap-8 md:mt-10 md:grid-cols-12 md:items-end">
+              {project.summary && (
+                <p className="max-w-[40em] text-[19px] leading-[1.45] md:col-span-7 md:text-[25px]">
+                  <CmsText value={project.summary} />
+                </p>
               )}
-
-              {project.apk_url && (
-                <a
-                  href={project.apk_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pill-btn inline-flex items-center gap-2.5 rounded-full bg-[#141414] hover:bg-[#1E1E1E] border border-white/15 px-4.5 py-2.5 text-[12.5px] font-semibold text-white transition"
-                >
-                  <Smartphone className="w-3.5 h-3.5 text-[#9E1B32]" />
-                  <span>
+              <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+                {project.project_url && (
+                  <PillButton href={project.project_url} tone="current" external>
+                    <T en="Visit the site" id="Buka situs" />
+                  </PillButton>
+                )}
+                {project.apk_url && (
+                  <PillButton href={project.apk_url} tone="current" external>
                     <T en="Download APK" id="Unduh APK" />
-                  </span>
-                  <ExternalLink className="w-3 h-3 opacity-70" />
-                </a>
-              )}
-
-              {project.github_url && (
-                <a
-                  href={project.github_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pill-btn inline-flex items-center gap-2.5 rounded-full bg-[#141414] hover:bg-[#1E1E1E] border border-white/15 px-4.5 py-2.5 text-[12.5px] font-semibold text-white transition"
-                >
-                  <Github className="w-3.5 h-3.5 text-white" />
-                  <span>
-                    <T en="Source Code" id="Kode Sumber" />
-                  </span>
-                  <ExternalLink className="w-3 h-3 opacity-70" />
-                </a>
-              )}
+                  </PillButton>
+                )}
+                {project.github_url && (
+                  <PillButton href={project.github_url} tone="current" external>
+                    <T en="Source code" id="Kode sumber" />
+                  </PillButton>
+                )}
+              </div>
             </div>
-          </Reveal>
+          </div>
         </header>
 
         {project.thumbnail_url && (
-          <div className="relative z-10 w-full max-w-[1140px] mx-auto pb-8">
-            <Reveal variant="curtain-up" delay={240}>
-              <ParallaxMedia
-                cinemaExpand
-                intensity={0}
-                className="rounded-[28px] sm:rounded-[36px] bg-gradient-to-b from-[#1B1B1B] to-[#0E0E0E] border border-white/[0.1] p-3 sm:p-5 shadow-[0_40px_100px_rgba(0,0,0,0.85)]"
-              >
-                <div className="rounded-[20px] overflow-hidden border border-white/[0.1] bg-[#0B0B0B] flex flex-col">
-                  <div className="h-9 shrink-0 bg-[#111111] border-b border-white/[0.07] px-4 flex items-center justify-between">
-                    {isMobile ? (
-                      <div className="flex items-center gap-2">
-                        <span className="flex h-2 w-2 rounded-full bg-[#9E1B32]" />
-                        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#9E1B32]">
-                          Mobile APK • Flutter
-                        </span>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-1.5">
-                      </div>
-                    )}
-
-                    <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.04] border border-white/[0.06] px-3.5 py-0.5">
-                      {isMobile ? (
-                        <>
-                          <Smartphone className="w-3 h-3 text-[#9E1B32]" />
-                          <span className="text-[11px] font-mono text-white/70 truncate">
-                            {project.slug}.apk
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                          <span className="text-[11px] font-mono text-white/70 truncate">
-                            https://{displayDomain}
-                          </span>
-                        </>
-                      )}
-                    </div>
-
-                    <div className="w-10" />
-                  </div>
-
-                  <ImageLightbox
+          <div className="bg-[linear-gradient(var(--sheet-bg)_50%,transparent_50%)]">
+            <div className="shell">
+              <ExpandOnScroll>
+                <ImageLightbox src={project.thumbnail_url} alt={cleanTitleEn}>
+                  <ProjectShot
                     src={project.thumbnail_url}
                     alt={cleanTitleEn}
-                    caption={cleanTitleEn}
-                  >
-                    <ParallaxMedia
-                      intensity={0}
-                      className="aspect-[16/10] w-full bg-[#141414]"
-                      innerClassName="relative h-full w-full"
-                    >
-                      <Image
-                        src={project.thumbnail_url}
-                        alt={cleanTitleEn}
-                        fill
-                        priority
-                        className="object-cover object-top"
-                        sizes="(max-width: 1140px) 100vw, 1060px"
-                        unoptimized={
-                          project.thumbnail_url.startsWith('data:') ||
-                          project.thumbnail_url.endsWith('.svg')
-                        }
-                      />
-                    </ParallaxMedia>
-                  </ImageLightbox>
-                </div>
-              </ParallaxMedia>
-            </Reveal>
+                    sizes="(min-width: 1480px) 1352px, 92vw"
+                    eager
+                  />
+                </ImageLightbox>
+              </ExpandOnScroll>
+            </div>
           </div>
         )}
       </div>
 
-      {/* 2. SPECIFICATION STRIP */}
-      <section className="w-full max-w-[1140px] mx-auto px-6 sm:px-12 pt-4 pb-12">
-        <Reveal variant="fade-up">
-          <div className="rounded-[24px] bg-[#111111] border border-white/[0.08] p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 items-start">
-            {project.client_name && (
-              <div className="lg:col-span-3 space-y-1">
-                <span className="text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#7A7A7A] block">
-                  <T en="Client" id="Klien" />
-                </span>
-                <span className="text-white font-semibold text-[15px] block">
-                  {project.client_name}
-                </span>
-              </div>
-            )}
-
-            <div className="lg:col-span-3 space-y-1">
-              <span className="text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#7A7A7A] block">
-                <T en="Category" id="Kategori" />
-              </span>
-              <span className="text-white font-semibold text-[15px] block">
-                <CmsText value={project.category} />
-              </span>
-            </div>
-
-            {project.project_url && (
-              <div className="lg:col-span-3 space-y-1">
-                <span className="text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#7A7A7A] block">
-                  <T en="Live" id="Situs" />
-                </span>
-                <a
-                  href={project.project_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#9E1B32] hover:text-[#B8233E] font-semibold text-[14.5px] transition"
-                >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>{displayDomain}</span>
-                </a>
-              </div>
-            )}
-
-            <div
-              className={`${
-                project.client_name && project.project_url
-                  ? 'lg:col-span-3'
-                  : 'lg:col-span-6'
-              } space-y-2`}
-            >
-              <span className="text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#7A7A7A] block">
-                Stack
-              </span>
-              {project.tech_stack && project.tech_stack.length > 0 ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tech_stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full bg-[#181818] border border-white/[0.08] px-2.5 py-0.5 text-[11px] font-semibold text-white/85"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              ) : (
-                <span className="text-white/60 text-xs">Full-Stack</span>
-              )}
-            </div>
+      <dl className="shell grid grid-cols-2 gap-x-8 gap-y-8 py-16 text-[17px] md:grid-cols-4 md:py-28 md:text-[19px]">
+        {project.client_name && (
+          <div>
+            <dt className="text-[15px] text-ink/75">
+              <T en="Client" id="Klien" />
+            </dt>
+            <dd className="mt-1 font-semibold">{project.client_name}</dd>
           </div>
-        </Reveal>
-      </section>
+        )}
+        <div>
+          <dt className="text-[15px] text-ink/75">
+            <T en="Category" id="Kategori" />
+          </dt>
+          <dd className="mt-1 font-semibold">
+            <CmsText value={project.category} />
+          </dd>
+        </div>
+        {project.project_url && (
+          <div className="min-w-0">
+            <dt className="text-[15px] text-ink/75">
+              <T en="Live at" id="Situs" />
+            </dt>
+            <dd className="mt-1 font-semibold">
+              <a
+                href={project.project_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link break-words"
+              >
+                {formatDisplayDomain(project.project_url, project.slug)}
+              </a>
+            </dd>
+          </div>
+        )}
+        {project.tech_stack?.length > 0 && (
+          <div className="col-span-2 md:col-span-1">
+            <dt className="text-[15px] text-ink/75">
+              <T en="Built with" id="Dibuat dengan" />
+            </dt>
+            <dd className="mt-1 font-semibold">{project.tech_stack.join(', ')}</dd>
+          </div>
+        )}
+      </dl>
 
-      {/* 3. CASE STUDY BREAKDOWN (Bilingual EN / ID) */}
-      <LocalizedCaseStudyArticle rawContent={project.content} />
+      <CaseStudyArticle rawContent={project.content} />
 
-      {/* 4. SCREENSHOTS GALLERY */}
-      {project.gallery_urls && galleryCount > 0 && (
+      {gallery.length > 0 && (
         <section
           id="gallery"
-          className="w-full max-w-[1140px] mx-auto px-6 sm:px-12 pt-14 pb-12 border-t border-white/[0.08] space-y-8"
+          style={themeStyle(project.slug)}
+          className="bg-(--sheet-bg) pt-20 pb-28 text-(--sheet-fg) md:pt-32 md:pb-40"
         >
-          <Reveal variant="fade-up">
-            <h2 className="text-white font-bold text-[28px] sm:text-[38px] leading-[1.08] tracking-[-0.03em]">
-              <T en="Screenshots" id="Tampilan Sistem" />
+          <div className="shell">
+            <h2 className="display text-[clamp(38px,6vw,92px)]">
+              <Unfold>
+                <T en="Screenshots" id="Tampilan Sistem" />
+              </Unfold>
             </h2>
-          </Reveal>
-
-          {isMobile ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 items-start">
-              {project.gallery_urls.map((imgUrl, idx) => {
-                const numDigits = String(idx + 1).padStart(2, '0');
-                const captionEn = resolveGalleryCaption(project, idx, 'en');
-                const captionId = resolveGalleryCaption(project, idx, 'id');
-
+            <div
+              className={
+                isMobile
+                  ? 'mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-20 md:grid-cols-4 md:gap-x-8 md:gap-y-16'
+                  : 'mt-12 grid gap-x-8 gap-y-12 md:mt-20 md:grid-cols-2 md:gap-y-16'
+              }
+            >
+              {gallery.map((image, i) => {
+                const en = resolveGalleryCaption(project, i, 'en');
+                const id = resolveGalleryCaption(project, i, 'id');
+                const wide = !isMobile && gallery.length % 2 === 1 && i === 0;
                 return (
-                  <Reveal
-                    key={idx}
-                    variant="curtain-up"
-                    delay={(idx % 4) * 100}
-                  >
-                    <SpotlightCard className="group rounded-[32px] bg-[#121212] border border-white/[0.08] hover:border-[#9E1B32]/45 p-4 sm:p-5 transition-all duration-300 shadow-2xl flex flex-col gap-4 overflow-hidden">
-                      <div className="py-2 flex items-center justify-center">
-                        <PhoneFrame
-                          src={imgUrl}
-                          alt={captionEn}
-                          caption={captionEn}
-                          size="md"
-                        />
-                      </div>
-
-                      <div className="relative z-10 px-1 pt-2 pb-0.5 flex items-center gap-2.5 min-w-0 border-t border-white/[0.06]">
-                        <span className="text-[12px] font-mono font-bold tracking-tight shrink-0">
-                          <span className="text-[#9E1B32]">#</span>
-                          <span className="text-white">{numDigits}</span>
-                        </span>
-                        <p className="text-white/85 text-[12.5px] font-medium truncate">
-                          <T en={captionEn} id={captionId} />
-                        </p>
-                      </div>
-                    </SpotlightCard>
-                  </Reveal>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-              {project.gallery_urls.map((imgUrl, idx) => {
-                const isFullSpan =
-                  galleryCount % 2 === 1 && idx === galleryCount - 1;
-                const numDigits = String(idx + 1).padStart(2, '0');
-                const captionEn = resolveGalleryCaption(project, idx, 'en');
-                const captionId = resolveGalleryCaption(project, idx, 'id');
-
-                return (
-                  <Reveal
-                    key={idx}
-                    variant="curtain-up"
-                    delay={(idx % 2) * 140}
-                    className={isFullSpan ? 'md:col-span-2' : ''}
-                  >
-                    <SpotlightCard className="group rounded-[28px] bg-[#121212] border border-white/[0.08] hover:border-[#9E1B32]/40 p-3.5 sm:p-4 transition-colors shadow-xl flex flex-col gap-3.5 overflow-hidden">
-                      <div className="relative z-10 rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#0B0B0B] flex flex-col">
-                        <div className="h-7 shrink-0 bg-[#111111] border-b border-white/[0.06] px-3 flex items-center justify-between">
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-white/25" />
-                            <span className="h-2 w-2 rounded-full bg-white/15" />
-                            <span className="h-2 w-2 rounded-full bg-white/10" />
-                          </div>
-                          <span className="text-[10px] font-mono text-white/45 truncate">
-                            {displayDomain}
-                          </span>
-                          <div className="w-6" />
-                        </div>
-
-                        <ImageLightbox
-                          src={imgUrl}
-                          alt={captionEn}
-                          caption={captionEn}
-                        >
-                          <ParallaxMedia
-                            intensity={0}
-                            className="aspect-[16/10] w-full bg-[#141414]"
-                            innerClassName="relative h-full w-full"
-                          >
-                            <Image
-                              src={imgUrl}
-                              alt={captionEn}
-                              fill
-                              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                              sizes={
-                                isFullSpan
-                                  ? '(max-width: 1140px) 100vw, 1040px'
-                                  : '(max-width: 768px) 100vw, 510px'
-                              }
-                              unoptimized={
-                                imgUrl.startsWith('data:') || imgUrl.endsWith('.svg')
-                              }
-                            />
-                          </ParallaxMedia>
+                  <figure key={image} className={wide ? 'md:col-span-2' : undefined}>
+                    <Unfold effect="wipe" delay={(i % 2) * 90}>
+                      {isMobile ? (
+                        <PhoneFrame src={image} alt={en} />
+                      ) : (
+                        <ImageLightbox src={image} alt={en}>
+                          <ProjectShot
+                            src={image}
+                            alt={en}
+                            sizes={
+                              wide
+                                ? '(min-width: 1480px) 1352px, 92vw'
+                                : '(min-width: 768px) 46vw, 92vw'
+                            }
+                          />
                         </ImageLightbox>
-                      </div>
-
-                      <div className="relative z-10 px-1.5 pb-0.5 flex items-center gap-2.5 min-w-0">
-                        <span className="text-[12.5px] font-mono font-bold tracking-tight shrink-0">
-                          <span className="text-[#9E1B32]">#</span>
-                          <span className="text-white">{numDigits}</span>
-                        </span>
-                        <p className="text-white/85 text-[13px] font-medium truncate">
-                          <T en={captionEn} id={captionId} />
-                        </p>
-                      </div>
-                    </SpotlightCard>
-                  </Reveal>
+                      )}
+                    </Unfold>
+                    <figcaption
+                      className={`mt-4 text-[16px] font-medium md:text-[18px] ${isMobile ? 'text-center' : ''}`}
+                    >
+                      <T en={en} id={id} />
+                    </figcaption>
+                  </figure>
                 );
               })}
             </div>
-          )}
+          </div>
         </section>
       )}
 
-      {/* 5. NEXT PROJECT & NAVIGATION */}
-      <section className="w-full max-w-[1140px] mx-auto px-6 sm:px-12 pt-8 pb-16 space-y-8">
-        {nextProject && (
-          <Reveal variant="curtain-up" className="pt-8 border-t border-white/[0.08]">
-            <SpotlightCard className="rounded-[30px] bg-[#121212] border border-white/[0.08] hover:border-[#9E1B32]/45 p-7 sm:p-9 transition-all overflow-hidden">
-              <Link
-                href={`/projects/${nextProject.slug}`}
-                className="relative z-10 group flex flex-col sm:flex-row sm:items-center justify-between gap-6"
-              >
-                <div className="space-y-2">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#9E1B32]">
-                    <T en="Next Project" id="Proyek Berikutnya" />
-                  </span>
-                  <h3 className="text-white font-bold text-2xl sm:text-3xl tracking-[-0.025em] group-hover:text-[#9E1B32] transition-colors">
-                    <CmsText value={nextProject.title} />
-                  </h3>
-                  {nextProject.summary && (
-                    <p className="text-xs sm:text-sm text-white/60 max-w-xl line-clamp-2">
-                      <CmsText value={nextProject.summary} />
-                    </p>
-                  )}
-                </div>
+      {nextProject && (
+        <Link
+          href={`/projects/${nextProject.slug}`}
+          style={themeStyle(nextProject.slug)}
+          className="next-project relative -mt-7 block rounded-t-[28px] bg-(--sheet-bg) text-(--sheet-fg)"
+        >
+          <div className="shell grid gap-10 pt-20 pb-28 md:grid-cols-12 md:items-center md:pt-32 md:pb-40">
+            <div className="md:col-span-7">
+              <p className="text-[17px] font-medium md:text-[20px]">
+                <T en="Next project" id="Proyek berikutnya" />
+              </p>
+              <h2 className="display mt-3 text-[clamp(42px,7vw,116px)]">
+                <CmsText value={nextProject.title} />
+              </h2>
+            </div>
+            <div className="md:col-span-5">
+              <ProjectShot
+                src={nextProject.thumbnail_url}
+                alt=""
+                sizes="(min-width: 768px) 38vw, 92vw"
+              />
+            </div>
+          </div>
+        </Link>
+      )}
 
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#181818] border border-white/10 group-hover:bg-[#9E1B32] group-hover:border-[#9E1B32] text-white transition-all duration-300 group-hover:translate-x-1">
-                  <ArrowUpRight className="h-5 w-5" />
-                </span>
-              </Link>
-            </SpotlightCard>
-          </Reveal>
-        )}
-
-        <div className="pt-8 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
-          <Link
-            href="/projects"
-            className="text-[13.5px] font-semibold text-white/75 hover:text-white transition"
-          >
-            &larr; <T en="All Projects" id="Semua Proyek" />
-          </Link>
-
-          <PillButton href="/#contact" variant="orange">
-            <T en="Start a project" id="Mulai proyek" />
-          </PillButton>
-        </div>
-      </section>
-
-      {/* 6. FOOTER BOOKEND */}
-      <FooterBookend settings={settings} showContactGrid={false} />
+      <div className="relative -mt-7 overflow-hidden rounded-t-[28px]">
+        <FooterBookend settings={settings} showContactGrid={false} />
+      </div>
     </main>
   );
 }

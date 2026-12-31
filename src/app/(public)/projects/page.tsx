@@ -7,7 +7,6 @@ import { PublicNavbar } from '@/components/public/PublicNavbar';
 import { ProjectsArchiveGrid } from '@/components/public/ProjectsArchiveGrid';
 import { FooterBookend } from '@/components/public/FooterBookend';
 import { T } from '@/components/public/LanguageProvider';
-import { Reveal } from '@/components/motion/Reveal';
 
 export const metadata: Metadata = {
   title: 'Projects — Argandhi.',
@@ -22,74 +21,32 @@ export default async function ProjectsArchivePage() {
   ]);
 
   const brandName = settings.brand_name || 'Argandhi.';
-  const countFormatted = String(projects.length).padStart(2, '0');
 
   return (
-    <main className="min-h-screen bg-[#080808] text-white selection:bg-[#9E1B32] selection:text-white">
-      <div className="relative border-b border-white/[0.08]">
-        <div className="relative z-10 pt-7 px-6 sm:px-12">
-          <PublicNavbar
-            brandName={brandName}
-            ctaUrl="/#contact"
-            isSubPage
-            surfaceVariant="obsidian"
-          />
+    <main>
+      <PublicNavbar brandName={brandName} ctaUrl={settings.cta_url || '#contact'} />
 
-          <header className="w-full max-w-[1140px] mx-auto pt-14 sm:pt-18 pb-12 sm:pb-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-              <div className="lg:col-span-8 space-y-3">
-                <Reveal variant="mask-up" delay={40}>
-                  <h1 className="text-white font-bold text-[44px] sm:text-[64px] lg:text-[72px] leading-[0.95] tracking-[-0.04em]">
-                    <T
-                      en={
-                        <>
-                          Selected Works<span className="text-[#9E1B32]">.</span>
-                        </>
-                      }
-                      id={
-                        <>
-                          Daftar Proyek<span className="text-[#9E1B32]">.</span>
-                        </>
-                      }
-                    />
-                  </h1>
-                </Reveal>
-
-                <Reveal variant="fade-up" delay={140}>
-                  <p className="text-white/75 text-[15.5px] sm:text-[17.5px] leading-[1.55] max-w-xl font-normal">
-                    <T
-                      en="Web apps, mobile APKs, and AI systems."
-                      id="Aplikasi web, APK mobile, dan sistem AI."
-                    />
-                  </p>
-                </Reveal>
-              </div>
-
-              <Reveal
-                variant="fade-up"
-                delay={180}
-                className="lg:col-span-4 flex lg:justify-end"
-              >
-                <div className="rounded-2xl border border-white/[0.09] bg-[#111111] px-5 py-3 flex items-center gap-3.5">
-                  <span className="text-[30px] sm:text-[36px] font-mono font-bold leading-none text-white tracking-tight">
-                    {countFormatted}
-                  </span>
-                  <div className="h-6 w-px bg-white/10" />
-                  <span className="text-[12px] font-mono text-white/80 font-medium">
-                    <T en="Projects" id="Proyek" />
-                  </span>
-                </div>
-              </Reveal>
-            </div>
-          </header>
+      <header className="bg-sky">
+        <div className="shell pt-32 pb-16 md:pt-48 md:pb-24">
+          <h1 className="display unfold-in text-[clamp(46px,9.4vw,164px)]">
+            <T en="Selected Works" id="Daftar Proyek" />
+          </h1>
+          <p className="mt-6 max-w-[32em] text-[19px] leading-[1.45] md:mt-9 md:text-[25px]">
+            <T
+              en={`${projects.length} web apps, mobile APKs, and AI systems.`}
+              id={`${projects.length} aplikasi web, APK mobile, dan sistem AI.`}
+            />
+          </p>
         </div>
-      </div>
+      </header>
 
-      <section className="w-full max-w-[1140px] mx-auto px-6 sm:px-12 py-14 sm:py-18">
+      <section className="shell pt-10 pb-32 md:pt-14 md:pb-44">
         <ProjectsArchiveGrid projects={projects} />
       </section>
 
-      <FooterBookend settings={settings} showContactGrid={false} />
+      <div className="relative -mt-7 overflow-hidden rounded-t-[28px]">
+        <FooterBookend settings={settings} showContactGrid={false} />
+      </div>
     </main>
   );
 }

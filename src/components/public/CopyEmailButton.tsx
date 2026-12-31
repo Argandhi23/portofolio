@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Copy, Check } from 'lucide-react';
 import { useLanguage } from '@/components/public/LanguageProvider';
 
 interface CopyEmailButtonProps {
@@ -30,27 +29,22 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
     }
   };
 
+  const isId = lang === 'id';
+  const label = copied
+    ? isId ? 'Tersalin' : 'Copied'
+    : copyFailed
+      ? isId ? 'Gagal menyalin' : 'Copy failed'
+      : isId ? 'Salin' : 'Copy';
+
   return (
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 rounded-full bg-[#181818] border border-white/[0.08] hover:border-[#9E1B32]/45 px-3 py-1 text-[11px] font-semibold text-white/80 hover:text-white transition cursor-pointer"
       aria-live="polite"
-      title={lang === 'id' ? 'Salin email' : 'Copy email'}
+      title={isId ? 'Salin email' : 'Copy email'}
+      className="cursor-pointer rounded-full border-[1.5px] border-current px-4 py-1.5 text-[14px] font-semibold transition-colors duration-300 hover:bg-ink hover:text-white"
     >
-      {copied ? (
-        <>
-          <Check className="h-3 w-3 text-[#9E1B32]" />
-          <span className="text-[#9E1B32]">
-            {lang === 'id' ? 'Tersalin' : 'Copied'}
-          </span>
-        </>
-      ) : (
-        <>
-          <Copy className="h-3 w-3 text-white/60" />
-          <span>{copyFailed ? (lang === 'id' ? 'Gagal menyalin' : 'Copy failed') : (lang === 'id' ? 'Salin' : 'Copy')}</span>
-        </>
-      )}
+      {label}
     </button>
   );
 }

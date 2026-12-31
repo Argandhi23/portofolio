@@ -147,7 +147,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
           <h1 className="text-xl font-bold tracking-tight text-white">
             Tech Stack
           </h1>
-          <span className="rounded-full bg-[#181818] border border-white/[0.08] px-2.5 py-0.5 text-xs font-bold text-[#9E1B32]">
+          <span className="rounded-full bg-[#181818] border border-white/[0.08] px-2.5 py-0.5 text-xs font-bold text-[#3D6BFF]">
             {brands.length}
           </span>
         </div>
@@ -155,7 +155,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-full bg-[#9E1B32] hover:bg-[#B8233E] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-[#3D6BFF] hover:bg-[#5A82FF] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Tambah Tech Stack</span>
@@ -222,7 +222,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
                       href={brand.website_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-white/60 hover:text-[#9E1B32] transition-colors"
+                      className="inline-flex items-center gap-1 text-white/60 hover:text-[#3D6BFF] transition-colors"
                     >
                       <span className="truncate max-w-[200px]">
                         {brand.website_url}
@@ -292,7 +292,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
           <div className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#121212] p-6">
             <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5 mb-4">
               <div className="flex items-center gap-2 text-white">
-                <Code2 className="h-4 w-4 text-[#9E1B32]" />
+                <Code2 className="h-4 w-4 text-[#3D6BFF]" />
                 <h3 className="text-sm font-bold">
                   {editingBrand ? 'Edit Tech Stack' : 'Tambah Tech Stack'}
                 </h3>
@@ -316,7 +316,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
             <form onSubmit={handleSave} className="space-y-4">
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/55">
-                  Nama <span className="text-[#9E1B32]">*</span>
+                  Nama <span className="text-[#3D6BFF]">*</span>
                 </label>
                 <input
                   type="text"
@@ -324,7 +324,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Next.js"
-                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#9E1B32] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#3D6BFF] focus:outline-none"
                 />
               </div>
 
@@ -347,7 +347,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
                   value={websiteUrl}
                   onChange={(e) => setWebsiteUrl(e.target.value)}
                   placeholder="https://nextjs.org"
-                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#9E1B32] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#3D6BFF] focus:outline-none"
                 />
               </div>
 
@@ -362,7 +362,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
                     onChange={(e) =>
                       setDisplayOrder(parseInt(e.target.value, 10) || 0)
                     }
-                    className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#9E1B32] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#3D6BFF] focus:outline-none"
                   />
                 </div>
 
@@ -373,7 +373,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
                   <select
                     value={isActive ? 'active' : 'inactive'}
                     onChange={(e) => setIsActive(e.target.value === 'active')}
-                    className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#9E1B32] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-white/[0.08] bg-[#181818] px-3.5 py-2 text-sm text-white focus:border-[#3D6BFF] focus:outline-none"
                   >
                     <option value="active">Aktif</option>
                     <option value="inactive">Nonaktif</option>
@@ -393,7 +393,7 @@ export function BrandsManager({ initialBrands }: BrandsManagerProps) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#9E1B32] px-5 py-1.5 text-xs font-bold text-white hover:bg-[#B8233E] transition disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#3D6BFF] px-5 py-1.5 text-xs font-bold text-white hover:bg-[#5A82FF] transition disabled:opacity-50 cursor-pointer"
                 >
                   {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Simpan</span>

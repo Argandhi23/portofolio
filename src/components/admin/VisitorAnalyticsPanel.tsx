@@ -158,7 +158,7 @@ export function VisitorAnalyticsPanel({
       {/* Section Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Eye className="h-4 w-4 text-[#9E1B32]" />
+          <Eye className="h-4 w-4 text-[#3D6BFF]" />
           <h2 className="text-sm font-bold tracking-tight text-white">
             Statistik Kunjungan Website
           </h2>
@@ -180,7 +180,7 @@ export function VisitorAnalyticsPanel({
               onClick={() => setPeriodFilter(card.key)}
               className={`text-left rounded-2xl border p-4 transition-colors cursor-pointer ${
                 isSelected
-                  ? 'border-[#9E1B32]/60 bg-[#161213]'
+                  ? 'border-[#3D6BFF]/60 bg-[#161213]'
                   : 'border-white/[0.07] bg-[#121212] hover:border-white/[0.15]'
               }`}
             >
@@ -190,7 +190,7 @@ export function VisitorAnalyticsPanel({
                 </span>
                 <Calendar
                   className={`h-3.5 w-3.5 ${
-                    isSelected ? 'text-[#9E1B32]' : 'text-white/30'
+                    isSelected ? 'text-[#3D6BFF]' : 'text-white/30'
                   }`}
                 />
               </div>
@@ -201,7 +201,7 @@ export function VisitorAnalyticsPanel({
                 <span className="text-[11px] text-white/45">klik</span>
               </div>
               <div className="mt-1 flex items-center gap-1 text-[11px] text-white/50">
-                <Users className="h-3 w-3 text-[#9E1B32]" />
+                <Users className="h-3 w-3 text-[#3D6BFF]" />
                 <span>{card.unique} pengunjung unik</span>
               </div>
             </button>
@@ -223,7 +223,7 @@ export function VisitorAnalyticsPanel({
                   key={item.source}
                   className="inline-flex items-center gap-2 rounded-xl bg-[#181818] border border-white/[0.07] px-3 py-1.5 text-xs"
                 >
-                  <Globe className="h-3 w-3 text-[#9E1B32]" />
+                  <Globe className="h-3 w-3 text-[#3D6BFF]" />
                   <span className="font-semibold text-white">{item.source}</span>
                   <span className="rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-white/70">
                     {item.count}
@@ -247,7 +247,7 @@ export function VisitorAnalyticsPanel({
                   <span className="font-mono font-semibold text-white">
                     {item.path}
                   </span>
-                  <span className="rounded-full bg-[#9E1B32]/20 border border-[#9E1B32]/30 px-2 py-0.5 font-mono text-[10px] text-white/90">
+                  <span className="rounded-full bg-[#3D6BFF]/20 border border-[#3D6BFF]/30 px-2 py-0.5 font-mono text-[10px] text-white/90">
                     {item.count}x
                   </span>
                 </div>
@@ -270,7 +270,7 @@ export function VisitorAnalyticsPanel({
             <h3 className="text-xs font-bold uppercase tracking-wider text-white/80">
               Riwayat Pengunjung Terbaru
             </h3>
-            <span className="rounded-full bg-[#181818] border border-white/[0.07] px-2.5 py-0.5 text-[11px] font-mono text-[#9E1B32] font-bold">
+            <span className="rounded-full bg-[#181818] border border-white/[0.07] px-2.5 py-0.5 text-[11px] font-mono text-[#3D6BFF] font-bold">
               {filteredViews.length}
             </span>
           </div>
@@ -373,7 +373,7 @@ export function VisitorAnalyticsPanel({
                           </span>
                         </div>
                         <div className="mt-1 flex items-center gap-1 text-[11px] text-white/50">
-                          <MapPin className="h-3 w-3 text-[#9E1B32] shrink-0" />
+                          <MapPin className="h-3 w-3 text-[#3D6BFF] shrink-0" />
                           <span className="truncate max-w-[180px]">
                             {formatLocation(view.city, view.country)}
                           </span>
@@ -383,7 +383,7 @@ export function VisitorAnalyticsPanel({
                       {/* Traffic Source */}
                       <td className="px-3 py-3">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#181818] border border-white/[0.07] px-2.5 py-1 text-[11px] font-semibold text-white/85">
-                          <Globe className="h-3 w-3 text-[#9E1B32]" />
+                          <Globe className="h-3 w-3 text-[#3D6BFF]" />
                           {view.referrer_source || 'Direct'}
                         </span>
                       </td>

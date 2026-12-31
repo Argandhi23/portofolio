@@ -9,9 +9,9 @@ import {
   containsHallucinatedPortfolioClaims,
   extractRelevantLinks,
   generateSmartLocalReply,
-  getDefaultSuggestions,
   type PortfolioChatContext,
 } from '@/lib/chatbot-engine';
+import { getDefaultSuggestions } from '@/lib/chat-suggestions';
 import { getGeminiApiKey, getGroqApiKey } from '@/lib/env';
 import type { Locale } from '@/lib/i18n/localized';
 import {

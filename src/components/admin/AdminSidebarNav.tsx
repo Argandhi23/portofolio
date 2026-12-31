@@ -87,7 +87,7 @@ export function AdminSidebarNav() {
             }}
             className={`group flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors duration-150 ${
               isActive
-                ? 'bg-[#181818] text-white border border-[#9E1B32]/40'
+                ? 'bg-[#181818] text-white border border-[#3D6BFF]/40'
                 : 'text-white/65 hover:bg-[#181818]/70 hover:text-white border border-transparent'
             }`}
           >
@@ -95,7 +95,7 @@ export function AdminSidebarNav() {
               <Icon
                 className={`h-4 w-4 shrink-0 transition-colors ${
                   isActive
-                    ? 'text-[#9E1B32]'
+                    ? 'text-[#3D6BFF]'
                     : 'text-white/40 group-hover:text-white/80'
                 }`}
               />
@@ -103,7 +103,7 @@ export function AdminSidebarNav() {
             </span>
 
             {isLoadingThis && (
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#9E1B32]" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#3D6BFF]" />
             )}
           </Link>
         );
@@ -116,7 +116,7 @@ export function AdminSidebarNav() {
           className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium text-white/55 hover:bg-[#181818] hover:text-white transition-colors"
         >
           <span>Lihat Website</span>
-          <ExternalLink className="h-3.5 w-3.5 text-[#9E1B32]" />
+          <ExternalLink className="h-3.5 w-3.5 text-[#3D6BFF]" />
         </Link>
       </div>
     </nav>

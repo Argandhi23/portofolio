@@ -16,7 +16,7 @@ Engineered with a **System-First, Ultra-Lightweight, and Defense-in-Depth** arch
   2. **Server Action Guard & Deep Input Inspection:** Every mutation enforces `requireAdmin()`, strict `zod` schemas, sliding-window rate limiting (`src/lib/rate-limit.ts`), binary magic-byte verification, and SVG XSS scanning (`src/lib/file-security.ts`).
   3. **PostgreSQL Row Level Security (RLS) & Storage Policies:** Database-enforced `public.is_admin()` policies across `site_settings`, `services`, `brands`, `projects`, `inquiries`, and the `portfolio-media` bucket (with automatic anti-orphan media cleanup).
 - **Public Motion:**
-  - GSAP + ScrollTrigger and Lenis drive the hero portal, project gallery, and editorial reveals, alongside smaller CSS/IntersectionObserver interactions. Animations respect reduced motion; the reduced-motion desktop gallery uses a vertical layout.
+  - GSAP + ScrollTrigger and Lenis drive the hero name gate, stacked project panels, and scroll-drawn details, alongside smaller CSS/IntersectionObserver interactions. Animations respect reduced motion.
 - **Automated Quality Gate (`Vitest` + `Playwright` + GitHub Actions CI):**
   - Unit & security test suites covering slug/storage utilities, Zod schemas, binary magic-byte inspection, rate limiting, and `requireAdmin()` authorization boundaries, paired with Playwright E2E browser verification.
 
@@ -29,7 +29,7 @@ Engineered with a **System-First, Ultra-Lightweight, and Defense-in-Depth** arch
 | **Framework** | Next.js 16 (App Router, Turbopack, TypeScript `strict: true`) |
 | **Database, Auth & Storage** | Supabase (`@supabase/ssr`, PostgreSQL RLS, Supabase Storage) |
 | **Validation** | Zod v4 |
-| **Styling & Design System** | Tailwind CSS v4 (*Editorial Dark & Warm Cream* — `#080808`, `#F5F0EB`, `#9E1B32`) |
+| **Styling & Design System** | Tailwind CSS v4 (sky `#B7D6FF`, ink `#0B1638`, spark `#FFC531`; see `DESIGN_SYSTEM.md`) |
 | **Testing & CI** | Vitest, Playwright, ESLint 9, GitHub Actions |
 
 ---

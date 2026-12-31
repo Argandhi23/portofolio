@@ -6,6 +6,10 @@ import {
   DEFAULT_SERVICES,
   DEFAULT_SETTINGS,
 } from '@/lib/queries/project-fallbacks';
+import {
+  BUNDLED_PROJECTS,
+  mergeBundledProjects,
+} from '@/lib/queries/bundled-projects';
 import type {
   Brand,
   Database,
@@ -35,6 +39,14 @@ const PUBLIC_CACHE_TTL_SECONDS = 86_400;
 /** Every `projects` column except the heavy Markdown `content` (see `ProjectSummary`). */
 const PROJECT_SUMMARY_COLUMNS =
   'id,title,slug,category,client_name,summary,thumbnail_url,gallery_urls,tech_stack,project_url,github_url,apk_url,is_featured,status,display_order,created_at,updated_at' as const;
+
+function toProjectSummary(project: Project): ProjectSummary {
+  const { content, ...summary } = project;
+  void content;
+  return summary;
+}
+
+const BUNDLED_SUMMARIES = BUNDLED_PROJECTS.map(toProjectSummary);
 
 /**
  * Creates a stateless public Supabase client without cookies.
@@ -164,12 +176,11 @@ export const getPublishedProjects = unstable_cache(
 
     if (error) {
       console.error('Error fetching published projects:', error.message);
-      return [];
     }
 
-    return data ?? [];
+    return mergeBundledProjects<ProjectSummary>(data ?? [], BUNDLED_SUMMARIES);
   },
-  ['portfolio-published-projects-v3'],
+  ['portfolio-published-projects-v4'],
   {
     tags: [CACHE_TAGS.PROJECTS, 'projects'],
     revalidate: PUBLIC_CACHE_TTL_SECONDS,
@@ -191,12 +202,11 @@ export const getProjectBySlug = unstable_cache(
 
     if (error) {
       console.error(`Error fetching project by slug ${slug}:`, error.message);
-      return null;
     }
 
-    return data ?? null;
+    return data ?? BUNDLED_PROJECTS.find((p) => p.slug === slug) ?? null;
   },
-  ['portfolio-project-by-slug-v2'],
+  ['portfolio-project-by-slug-v3'],
   {
     tags: [CACHE_TAGS.PROJECTS, 'projects'],
     revalidate: PUBLIC_CACHE_TTL_SECONDS,

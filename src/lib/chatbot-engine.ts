@@ -148,27 +148,6 @@ function buildWhatsAppUrl(
 }
 
 /**
- * Default quick-prompt suggestions displayed in the chat widget.
- */
-export function getDefaultSuggestions(locale: Locale): string[] {
-  if (locale === 'id') {
-    return [
-      'Pernah bikin project apa aja?',
-      'Layanan apa aja yang tersedia?',
-      'Tech stack yang dipakai apa?',
-      'Minta kontak WhatsApp Faqih dong',
-    ];
-  }
-
-  return [
-    'What projects have you built?',
-    'What services do you offer?',
-    'What tech stack do you use?',
-    'How can I reach Faqih on WhatsApp?',
-  ];
-}
-
-/**
  * Builds the system instruction for Groq / Gemini LLM grounded in live Supabase portfolio data.
  * Designed so the AI mirrors the visitor's exact tone, speaks like a natural human,
  * and strictly refuses any out-of-scope requests (Guardrails / Domain Restriction).
@@ -413,6 +392,8 @@ function findMatchingProject(
       'bill of materials',
       'impor shopee',
     ],
+    'kubik-society': ['kubik society', 'kubik', 'streetwear', 'flanel', 'rekomendasi produk'],
+    'villa-pondok-rumi': ['villa pondok rumi', 'pondok rumi', 'villa', 'penginapan', 'sarangan', 'booking kamar'],
     'belajar-animasi': [
       'belajar animasi',
       'belajaranimasi',

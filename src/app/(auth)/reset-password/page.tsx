@@ -11,7 +11,7 @@ export default async function ResetPasswordPage() {
     throw error;
   }
   return (
-    <main className="min-h-screen grid place-items-center px-6 py-12">
+    <main className="grid min-h-screen place-items-center bg-[#080808] px-6 py-12 text-white">
       <div className="w-full max-w-md space-y-6">
         <h1 className="text-2xl font-bold">Atur kata sandi baru</h1>
         <ResetPasswordForm />

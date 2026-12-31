@@ -1,13 +1,14 @@
-import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Mona_Sans } from 'next/font/google';
 import { getPublicEnv } from '@/lib/env';
 import { LanguageProvider } from '@/components/public/LanguageProvider';
 import './globals.css';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: '--font-plus-jakarta-sans',
+// One variable family; the width axis drives the site's unfolding type.
+const monaSans = Mona_Sans({
+  variable: '--font-mona',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  axes: ['wdth'],
   display: 'swap',
 });
 
@@ -37,17 +38,18 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: '#b7d6ff',
+};
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${plusJakartaSans.variable} antialiased dark`}
-    >
-      <body className="min-h-screen flex flex-col bg-[#080808] text-white font-sans selection:bg-[#9E1B32] selection:text-white">
+    <html lang="en" className={`${monaSans.variable} antialiased`}>
+      <body className="flex min-h-screen flex-col bg-paper font-sans text-ink selection:bg-spark selection:text-ink">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

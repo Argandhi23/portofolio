@@ -1,56 +1,60 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   TOKENS
+   Sky field, navy ink, near-white paper, one yellow spark. Everything louder
+   than that comes from the projects themselves (src/lib/project-theme.ts).
+   ========================================================================== */
+
 :root {
-  /* Folioblox Official Design Tokens */
-  --bg-primary-black: #080808;
-  --bg-surface-elevated: #121212;
-  --bg-surface-card: #181818;
-  --accent-orange: #9E1B32;
-  --accent-orange-hover: #B8233E;
-  --text-primary: #FFFFFF;
-  --text-secondary: rgba(255, 255, 255, 0.72);
-  --text-muted: #7A7A7A;
-  --border-subtle: rgba(255, 255, 255, 0.07);
+  --sky: #b7d6ff;
+  --ink: #0b1638;
+  --ink-soft: #1a2750;
+  --paper: #f7f9fd;
+  --spark: #ffc531;
+  --cobalt: #2b4bff;
 
-  /* Motion Signature Curves */
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
 
-  /* Compatibility aliases */
-  --background: var(--bg-primary-black);
-  --foreground: var(--text-primary);
+  --gutter: clamp(20px, 4vw, 64px);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-brand-orange: #9E1B32;
-  --color-brand-orange-hover: #B8233E;
-  --color-brand-dark: #080808;
-  --color-brand-surface: #121212;
-  --color-brand-card: #181818;
-  --color-brand-muted: #7A7A7A;
-  --font-sans: var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-sky: var(--sky);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-spark: var(--spark);
+  --color-cobalt: var(--cobalt);
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease-out-expo: var(--ease-out);
 }
 
 * {
   box-sizing: border-box;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 html {
-  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--bg-primary-black);
-  color: var(--text-primary);
-  font-family: var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-/* Official Lenis Smooth Scroll Minimal Styles */
+:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Lenis */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -64,487 +68,542 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
-/* Custom scrollbar for modern obsidian dark theme */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #080808;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #242424;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a;
-}
-
-/* ==========================================================================
-   FOLIOBLOX SIGNATURE ATMOSPHERIC SURFACES & COMPONENTS
-   ========================================================================== */
-
-/* Hero Burgundy Gradient & Atmospheric Lighting */
-.hero-card {
-  position: relative;
-  background: radial-gradient(
-    circle at 26% 24%,
-    #B81D3D 0%,
-    #88132A 30%,
-    #520A18 62%,
-    #24040B 92%,
-    #120206 100%
-  );
-  border-bottom-left-radius: 42px;
-  border-bottom-right-radius: 42px;
-  overflow: hidden;
-  z-index: 20;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-}
-
-/* Compact Hero for Sub-pages (/projects/[slug], /about, /projects, /contact) */
-.compact-hero-card {
-  position: relative;
-  background: radial-gradient(
-    circle at 24% 20%,
-    #B81D3D 0%,
-    #7D1128 34%,
-    #4A0916 66%,
-    #1F0409 92%,
-    #100205 100%
-  );
-  border-bottom-left-radius: 42px;
-  border-bottom-right-radius: 42px;
-  overflow: hidden;
-  z-index: 20;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-}
-
-/* Bookend Burgundy Footer Surface */
-.footer-bookend-card {
-  position: relative;
-  background: radial-gradient(
-    circle at 74% 22%,
-    #B81D3D 0%,
-    #88132A 30%,
-    #520A18 62%,
-    #24040B 92%,
-    #120206 100%
-  );
-  border-top-left-radius: 42px;
-  border-top-right-radius: 42px;
-  overflow: hidden;
-  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.6);
-}
-
-/* Ambient Warm Glow Overlays inside Burgundy Surfaces */
-.hero-glow-left {
-  position: absolute;
-  top: -10%;
-  left: -10%;
-  width: 68%;
-  height: 85%;
-  background: radial-gradient(
-    circle,
-    rgba(184, 29, 61, 0.65) 0%,
-    rgba(136, 19, 42, 0.25) 50%,
-    transparent 75%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-@keyframes ambientBreathe {
-  0%, 100% {
-    opacity: 0.92;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.ambient-breathe {
-  animation: ambientBreathe 7s ease-in-out infinite;
-}
-
-.hero-glow-bottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 42%;
-  background: linear-gradient(
-    to top,
-    rgba(16, 2, 6, 0.78) 0%,
-    rgba(36, 4, 11, 0.35) 55%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* Logo Strip Fade Mask on Right Edge */
-.logo-strip-mask {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 1) 82%,
-    rgba(0, 0, 0, 0.25) 97%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 1) 82%,
-    rgba(0, 0, 0, 0.25) 97%,
-    rgba(0, 0, 0, 0) 100%
-  );
-}
-
-/* Editorial Tech Showcase Card */
-.bw-card {
-  border-radius: 24px;
-  overflow: hidden;
-  background-color: #0b0c10;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  position: relative;
-  transition: transform 0.55s var(--ease-out-expo), border-color 0.4s ease, box-shadow 0.55s var(--ease-out-expo);
-}
-
-.bw-card:hover {
-  transform: translate3d(0, -5px, 0);
-  border-color: rgba(158, 27, 50, 0.45);
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.85), 0 0 32px -4px rgba(158, 27, 50, 0.15);
-}
-
-.bw-card img,
-.bw-card svg.editorial-art {
-  transition: transform 0.65s var(--ease-out-expo);
-}
-
-.bw-card:hover img,
-.bw-card:hover svg.editorial-art {
-  transform: scale(1.03);
-}
-
-/* ==========================================================================
-   AWWWARDS-GRADE GPU MOTION PRIMITIVES (ZERO-BLOAT, 60/120FPS)
-   ========================================================================== */
-
-/* 1. Progressive-Enhanced Slow Cinematic Scroll Reveal (1.25s - 1.4s, Zero Permanent Layer Bloat) */
-.reveal-item[data-reveal-state="pending"] {
-  will-change: transform, opacity;
-}
-
-.reveal-item[data-reveal-state="pending"][data-reveal-variant="fade-up"] {
-  opacity: 0;
-  transform: translate3d(0, 46px, 0);
-}
-
-.reveal-item[data-reveal-state="pending"][data-reveal-variant="scale"] {
-  opacity: 0;
-  transform: translate3d(0, 38px, 0) scale(0.945);
-}
-
-.reveal-item[data-reveal-state="pending"][data-reveal-variant="mask-up"] {
-  opacity: 0;
-  transform: translate3d(0, 54px, 0);
-}
-
-.reveal-item[data-reveal-state="pending"][data-reveal-variant="curtain-up"] {
-  opacity: 0;
-  transform: translate3d(0, 42px, 0) scale(0.972);
-}
-
-.reveal-item[data-reveal-state="pending"][data-reveal-variant="hairline"] {
-  opacity: 0;
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.reveal-item[data-reveal-state="visible"] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  will-change: auto;
-  transition:
-    opacity var(--reveal-duration, 1220ms) var(--ease-cinematic) var(--reveal-delay, 0ms),
-    transform var(--reveal-duration, 1280ms) var(--ease-cinematic) var(--reveal-delay, 0ms);
-}
-
-.reveal-item[data-reveal-variant="hairline"][data-reveal-state="visible"] {
-  opacity: 1;
-  transform: scaleX(1);
-  transform-origin: left center;
-  transition:
-    opacity var(--reveal-duration, 1100ms) var(--ease-cinematic) var(--reveal-delay, 0ms),
-    transform var(--reveal-duration, 1450ms) var(--ease-cinematic) var(--reveal-delay, 0ms);
-}
-
-/* Distinct Page Architectural Atmospheres (/about, /projects, /projects/[slug]) */
-.exhibition-grid-surface {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
-}
-
-.cinema-horizon-glow {
-  background: radial-gradient(
-    ellipse 70% 48% at 50% 35%,
-    rgba(158, 27, 50, 0.22) 0%,
-    rgba(82, 10, 24, 0.08) 48%,
-    transparent 80%
-  );
-}
-
-/* 2. Tactile Pill CTA Button with Directional Slide-Through Arrow */
-.pill-btn {
-  transition:
-    transform 0.32s var(--ease-out-expo),
-    box-shadow 0.32s var(--ease-out-expo),
-    background-color 0.25s ease;
-}
-
-.pill-btn:hover {
-  transform: translate3d(0, -1.5px, 0);
-}
-
-.pill-btn:active {
-  transform: translate3d(0, 0, 0) scale(0.98);
-}
-
-.arrow-circle {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.32s var(--ease-out-expo);
-}
-
-.pill-btn:hover .arrow-circle {
-  transform: scale(1.05);
-}
-
-.arrow-track {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-}
-
-.arrow-icon-primary,
-.arrow-icon-Clone {
-  position: absolute;
-  inset: 0;
-  transition: transform 0.36s var(--ease-out-expo), opacity 0.36s var(--ease-out-expo);
-}
-
-.arrow-icon-primary {
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-}
-
-.arrow-icon-Clone {
-  transform: translate3d(-150%, 0, 0);
-  opacity: 0;
-}
-
-.pill-btn:hover .arrow-icon-primary {
-  transform: translate3d(150%, 0, 0);
-  opacity: 0;
-}
-
-.pill-btn:hover .arrow-icon-Clone {
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-}
-
-/* 3. Cursor-Tracking Fiery Spotlight Surface (Desktop Hover Only) */
-@media (hover: hover) and (pointer: fine) {
-  .spotlight-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      480px circle at var(--spot-x, -999px) var(--spot-y, -999px),
-      var(--spot-color, rgba(158, 27, 50, 0.15)),
-      transparent 55%
-    );
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .spotlight-card:hover::before {
-    opacity: 1;
-  }
-}
-
-/* Infinite Smooth Marquee for Tech Stack / Client Logos when > 5 items */
-@keyframes marquee {
-  0% {
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 46s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
 .no-scrollbar {
-  -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
 /* ==========================================================================
-   INTRO PRELOADER — PURE BLACK CURTAIN & FULL ORANGE (#9E1B32) STROKE-DRAW
+   TYPE — one variable family. Display text sits at the wide end of its width
+   axis, reading text at the normal width.
    ========================================================================== */
 
-.intro-preloader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: calc(100vh + 128px);
-  height: calc(100dvh + 128px);
-  z-index: 100;
-  background-color: #000000;
-  border-bottom-left-radius: 68px;
-  border-bottom-right-radius: 68px;
-  border-bottom: 2px solid rgba(158, 27, 50, 0.65);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.9),
-    0 6px 28px rgba(158, 27, 50, 0.28);
-  will-change: transform;
-  cursor: pointer;
-  user-select: none;
-  animation: introCurtainLift 860ms cubic-bezier(0.76, 0, 0.24, 1) 3300ms forwards;
+.display {
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  text-wrap: balance;
 }
 
-@media (min-width: 640px) {
-  .intro-preloader {
-    border-bottom-left-radius: 96px;
-    border-bottom-right-radius: 96px;
-  }
+.title {
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-@media (min-width: 1024px) {
-  .intro-preloader {
-    border-bottom-left-radius: 128px;
-    border-bottom-right-radius: 128px;
-  }
-}
-
-.intro-preloader--lifting {
-  pointer-events: none;
-  cursor: default;
-}
-
-.intro-preloader--skip {
-  pointer-events: none;
-  cursor: default;
-  animation: introCurtainLift 540ms cubic-bezier(0.76, 0, 0.24, 1) 0ms forwards;
-}
-
-.intro-stage {
-  position: relative;
+.shell {
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   MOTION SIGNATURE — headings unfold from condensed to full width.
+   State is set by <Unfold>; without JS or with reduced motion text is static.
+   ========================================================================== */
+
+[data-unfold="pending"] {
+  opacity: 0;
+  transform: scaleX(0.5);
+  transform-origin: left center;
+}
+
+[data-unfold="shown"] {
+  opacity: 1;
+  transform: none;
+  transform-origin: left center;
+  transition:
+    transform 1s var(--ease-out) var(--delay, 0ms),
+    opacity 0.25s linear var(--delay, 0ms);
+}
+
+[data-wipe="pending"] {
+  clip-path: inset(100% 0 0 0 round 20px);
+}
+
+[data-wipe="shown"] {
+  clip-path: inset(-8px round 28px); /* leaves room for the focus ring */
+  transition: clip-path 1.1s var(--ease-inout) var(--delay, 0ms);
+}
+
+/* ==========================================================================
+   HERO — the name is a gate; the gap between its halves is a window on the work
+   ========================================================================== */
+
+.gate {
+  position: relative;
+  background: var(--ink);
+}
+
+.gate-stage {
+  position: relative;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.gate-name {
+  --size: calc((100vw - 2 * var(--gutter)) / var(--long, 5) * 1.33);
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  row-gap: 0.14em;
+  font-size: min(var(--size), 13.2rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+}
+
+.gate-half {
+  display: flex;
+  will-change: transform;
+}
+
+.gate-half-a {
+  flex-basis: 100%;
+}
+
+.gate-slot {
+  flex: 1;
+  height: 0.74em;
+  margin-left: 0.09em;
+}
+
+.letter {
+  display: inline-block;
+  font-variation-settings: "wdth" 125, "wght" 800;
+}
+
+.gate-name .letter {
+  animation: letter-unfold 1s var(--ease-out) calc(var(--i) * 45ms) backwards;
+}
+
+@keyframes letter-unfold {
+  from {
+    font-variation-settings: "wdth" 75, "wght" 300;
+  }
+}
+
+.gate-window {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background: var(--ink);
+  /* Closed until the slot is measured; opened by <NameGate>. */
+  clip-path: inset(50% 50% 50% 50%);
+}
+
+.gate-wall {
+  --col: 88vw;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.gate-col {
+  flex: none;
+  width: var(--col);
+}
+
+.gate-col > div {
+  display: flex;
+  flex-direction: column;
+  /* Half a tile up, so the closed window frames one screenshot. GSAP takes over from here. */
+  transform: translate3d(0, -6.25%, 0);
+}
+
+.gate-tile {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ink-soft);
+}
+
+@media (min-width: 900px) and (min-aspect-ratio: 1 / 1) {
+  .gate-name {
+    --size: calc((100vw - 2 * var(--gutter)) / var(--letters, 8) * 1.12);
+    flex-wrap: nowrap;
+    font-size: min(var(--size), 34svh, 14rem);
+  }
+
+  .gate-half-a {
+    flex-basis: auto;
+  }
+
+  .gate-half-b {
+    order: 3;
+  }
+
+  .gate-slot {
+    order: 2;
+    margin-inline: 0.08em 0.1em;
+  }
+
+  .gate-wall {
+    --col: 31vw;
+    gap: 20px;
+  }
+
+  .gate-tile {
+    margin-bottom: 20px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gate {
+    /* 1 screen at rest + 1.3 to open + 1 for the first sheet to slide over */
+    height: 330svh;
+  }
+
+  .gate-stage {
+    position: sticky;
+    top: 0;
+  }
+
+  .work-after-gate {
+    margin-top: -100svh;
+  }
+}
+
+/* ==========================================================================
+   PROJECT SHEETS — full-bleed panels that stack while scrolling
+   ========================================================================== */
+
+.sheet {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  background: var(--sheet-bg);
+  color: var(--sheet-fg);
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .sheet {
+    position: sticky;
+    border-radius: 28px 28px 0 0;
+    /* Negative when a panel is taller than the screen, so its end is always seen. */
+    top: var(--sheet-top, 0px);
+  }
+}
+
+/* From laptops up the screenshot runs off the right edge */
+@media (min-width: 1024px) {
+  .sheet-shot {
+    margin-right: calc(-1 * (max(0px, (100vw - 1480px) / 2) + var(--gutter)));
+  }
+
+  .sheet-shot .shot {
+    border-radius: 20px 0 0 20px;
+  }
+}
+
+.sheet-shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 14px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+@media (min-width: 900px) {
+  .shot {
+    border-radius: 20px;
+  }
+}
+
+/* ==========================================================================
+   INDEX ROWS — hover floods the row with the project's colour
+   ========================================================================== */
+
+.index-row {
+  position: relative;
+  isolation: isolate;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: color 0.35s var(--ease-out);
+}
+
+.index-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--gutter) * -1);
+  z-index: -1;
+  background: var(--sheet-bg);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .index-row:hover {
+    color: var(--sheet-fg);
+  }
+
+  .index-thumb {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .index-row:hover::before,
+  .index-row:hover .index-thumb,
+  .index-row:focus-visible .index-thumb {
+    opacity: 1;
+  }
+}
+
+.index-row:focus-visible {
+  color: var(--sheet-fg);
+}
+
+.index-row:focus-visible::before {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   SMALL PIECES
+   ========================================================================== */
+
+.btn {
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
   padding: 0 24px;
+  border-radius: 999px;
   overflow: hidden;
-  animation: introStageParallax 860ms cubic-bezier(0.76, 0, 0.24, 1) 3300ms forwards;
+  isolation: isolate;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.35s var(--ease-out);
 }
 
-.intro-preloader--skip .intro-stage {
-  animation: introStageParallax 540ms cubic-bezier(0.76, 0, 0.24, 1) 0ms forwards;
-}
-
-.intro-stroke-path {
-  stroke-dasharray: 1.04;
-  stroke-dashoffset: 1.04;
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-hover);
   opacity: 0;
-  animation: introStrokeDraw var(--glyph-duration, 1380ms) cubic-bezier(0.22, 1, 0.36, 1)
-    var(--glyph-delay, 120ms) forwards;
+  transition: opacity 0.3s ease;
 }
 
-@keyframes introStrokeDraw {
-  0% {
-    stroke-dashoffset: 1.04;
-    opacity: 0;
+@media (hover: hover) {
+  .btn:hover {
+    color: var(--btn-hover-fg);
   }
-  10% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
+
+  .btn:hover::before {
     opacity: 1;
   }
 }
 
-@keyframes introCurtainLift {
-  0% {
-    transform: translate3d(0, 0, 0);
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    opacity: 0.7;
   }
-  100% {
-    transform: translate3d(0, -114%, 0);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 0;
+  padding: 10px 0 12px;
+  font-size: 18px;
+  color: inherit;
+  transition: border-color 0.25s ease;
+}
+
+.field::placeholder {
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.field:hover {
+  border-color: color-mix(in srgb, currentColor 65%, transparent);
+}
+
+.field:focus {
+  outline: none;
+  border-color: currentColor;
+  box-shadow: 0 1.5px 0 0 currentColor;
+}
+
+/* Services: the row in the middle of the screen stretches open */
+.service-rows {
+  margin-top: clamp(48px, 7vw, 110px);
+}
+
+.service-title {
+  transition:
+    font-stretch 0.7s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+
+.service-row[data-active="true"] .service-title {
+  color: var(--spark);
+}
+
+/* One line, so changing width never changes the row's height */
+@media (min-width: 768px) {
+  .service-title {
+    white-space: nowrap;
+  }
+
+  .service-rows[data-live] .service-row:not([data-active="true"]) .service-title {
+    font-stretch: 75%;
+  }
+}
+
+/* Closing line */
+.footer-name {
+  display: block;
+  font-size: min(29vw, 34svh);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  margin-left: -0.03em;
+}
+
+@media (min-width: 768px) {
+  .footer-name {
+    font-size: 15.2vw;
+    white-space: nowrap;
+  }
+}
+
+[data-letters="pending"] .letter {
+  font-variation-settings: "wdth" 75, "wght" 300;
+}
+
+[data-letters="shown"] .letter {
+  animation: letter-unfold 1.1s var(--ease-out) calc(var(--i) * 45ms) backwards;
+}
+
+/* Cards that lead to a project: hovering only underlines the title */
+.work-card h2,
+.next-project h2 {
+  text-decoration: underline transparent 0.06em;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .work-card:hover h2,
+  .next-project:hover h2 {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Page titles unfold once on load */
+.unfold-in {
+  transform-origin: left center;
+  animation: unfold-in 0.9s var(--ease-out) backwards;
+}
+
+@keyframes unfold-in {
+  from {
+    transform: scaleX(0.5);
+  }
+}
+
+/* Page change: a sky panel lifts off the new page */
+.route-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--sky);
+  pointer-events: none;
+  animation: route-lift 0.75s var(--ease-inout) forwards;
+}
+
+@keyframes route-lift {
+  to {
+    transform: translate3d(0, -101%, 0);
     visibility: hidden;
   }
 }
 
-@keyframes introStageParallax {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(0, -32px, 0) scale(0.97);
-    opacity: 0.25;
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
   }
 }
 
-/* Strict Accessibility Guardrail */
+.pop-in {
+  animation: pop-in 0.35s var(--ease-out);
+  transform-origin: bottom right;
+}
+
+/* Archive re-ordering (View Transitions, where supported) */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 
-  .intro-preloader {
-    display: none !important;
-  }
-
-  .reveal-item[data-reveal-state="pending"] {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
+  .route-wipe {
+    display: none;
   }
 }

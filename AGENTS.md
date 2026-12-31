@@ -41,8 +41,8 @@ Seluruh file harus ditempatkan sesuai struktur modular berikut:
 src/
 ├── app/
 │   ├── (public)/                  # Rute publik (di-cache penuh, sangat ringan)
-│   │   ├── layout.tsx             # SmoothScrollProvider + IntroPreloader + ChatWidget
-│   │   ├── page.tsx               # Landing page utama (HeroEyePortal + GSAP Horizontal Projects + Parallax Services)
+│   │   ├── layout.tsx             # SmoothScrollProvider + RouteWipe + ChatWidget
+│   │   ├── page.tsx               # Landing page utama (NameGate + ProjectSheets + Journey + Services)
 │   │   ├── about/page.tsx         # Halaman profil & timeline lengkap
 │   │   └── projects/              # Arsip proyek & detail studi kasus
 │   │       ├── page.tsx
@@ -76,17 +76,15 @@ src/
 │   └── settings.actions.ts        # Update Site Settings
 ├── components/
 │   ├── admin/                     # Komponen UI khusus Panel Admin (Form, Tabel, Upload)
-│   ├── motion/                    # Engine animasi GSAP + Lenis + ScrollTrigger
+│   ├── motion/                    # Engine animasi GSAP + Lenis + ScrollTrigger (lihat DESIGN_SYSTEM.md)
+│   │   ├── gsap.ts                # Satu-satunya tempat registrasi GSAP + konstanta MOTION_OK
 │   │   ├── SmoothScrollProvider.tsx
-│   │   ├── HeroEyePortal.tsx      # Phase 1 Head-Turn Scrub + Phase 2 Eye Dive Portal (#080808 -> #F5F0EB)
-│   │   ├── WhiteToDarkPortalBridge.tsx # Transisi tirai clip-path (#F5F0EB -> #080808)
-│   │   ├── GsapProjectsStage.tsx  # Pinned GSAP Horizontal Scroll untuk Projects
-│   │   ├── GsapSplitText.tsx      # GSAP Masked Word Reveal untuk tipografi
-│   │   ├── GsapContactCockpit.tsx # Animasi GSAP untuk Contact & Footer
-│   │   ├── FooterCurtain.tsx
-│   │   ├── IntroPreloader.tsx
-│   │   └── scroll-coordinator.ts
-│   ├── public/                    # Komponen UI halaman depan (Hero, SectionHeader, SelectedWorks, Services, Footer)
+│   │   ├── NameGate.tsx           # Hero: jendela di dalam nama yang membuka ke dinding proyek
+│   │   ├── ProjectSheets.tsx      # Panel proyek bertumpuk (sticky + scrub)
+│   │   ├── JourneyRoute.tsx       # Garis perjalanan yang digambar scroll
+│   │   ├── ActiveRows.tsx, ScrubWords.tsx, VelocityMarquee.tsx, ExpandOnScroll.tsx
+│   │   └── Unfold.tsx, UnfoldLetters.tsx, RouteWipe.tsx
+│   ├── public/                    # Komponen UI halaman depan (PublicNavbar, WorkSection, ServicesSection, Journey, FooterBookend, ChatWidget)
 │   └── ui/                        # Komponen atomik ringan (Button, Input, Badge, Modal, Icons)
 ├── lib/
 │   ├── supabase/
@@ -96,10 +94,12 @@ src/
 │   ├── i18n/                      # Sistem bilingual EN / ID (localized.ts & dictionary.ts)
 │   ├── auth-guard.ts              # Fungsi wajib requireAdmin() untuk Server Actions
 │   ├── file-security.ts           # Validasi magic bytes & sanitasi SVG
-│   ├── scroll-math.ts             # Fungsi matematika murni untuk animasi & unit test
+│   ├── project-theme.ts           # Warna brand per proyek
+│   ├── journey.ts                 # Data riwayat pendidikan & pengalaman
 │   ├── validations/               # Skema Zod untuk semua input form
 │   ├── queries/                   # Fungsi read data ter-cache untuk halaman publik
-│   │   └── portfolio.queries.ts
+│   │   ├── portfolio.queries.ts
+│   │   └── bundled-projects.ts    # Proyek bawaan kode; versi database selalu menang
 │   └── utils.ts                   # Helper slugify, format tanggal, & ekstraksi path storage
 ├── types/
 │   ├── database.types.ts          # Definisi tipe tabel Supabase
